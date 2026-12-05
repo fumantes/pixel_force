@@ -1,0 +1,69 @@
+using UnityEngine;
+
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(Rigidbody2D))]
+public class Player : MonoBehaviour
+{   
+    public int vida, armadura, qtdArremessaveis;
+    private bool adrenalina, noChao, agachado, moving;
+    private float speed;
+    private Sprite sprite;
+
+    public const int ARMMAX = 50;
+    public const int VIDAMAX = 100;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        gameObject.tag = "Player";
+        vida = 10;
+        armadura = 5;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public int getVida(){
+        return vida;
+    }
+
+    public int getArmadura(){
+        return armadura;
+    }
+
+    public void tomaDano(int dano){
+        armadura -= dano;
+        if(armadura < 0){
+            vida += armadura;
+            armadura = 0;
+        }
+        if(vida < 1){
+            //death
+        }
+    }
+
+    public void curaVida(int cura){
+
+        vida += cura;
+        if(vida > VIDAMAX){
+            vida = VIDAMAX;
+        }
+    }
+
+    public void setArmadura(int colete){
+        armadura += colete;
+        if (armadura > ARMMAX)
+            armadura = ARMMAX;
+
+    }
+
+    public void pickupWepon(){}
+    public void pickupBoost(string id){
+
+    }
+
+}

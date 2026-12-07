@@ -5,59 +5,18 @@ using UnityEngine.InputSystem;
 
 public class PlayerAimAndShoot : MonoBehaviour
 {
+    private Weapons weapon;
     [SerializeField] private GameObject gun;
+    
     [SerializeField] private GameObject bullet;
-    [SerializeField] private Transform bulletSpawnPoint;
-    [SerializeField] private int maxAmmo = 30;
-    // serializar a distancia do eixo da arma
-    // rate of fire
-    // dano por disparo
-    // quantidade de municao
-    // recarga
-    // espalhamento
-
-    // private enum WeaponType
-    // {
-    //     fuzil,
-    //     pistol,
-    // }
-
-    // public WeaponType weapon;
-
-
-    private GameObject bulletInst;
 
     private Vector2 worldPosition;
     private Vector2 direction;
     private float angle;
-
-    private int currentAmmo;
-    private void Start()
-    {
-        // SetWeaponType();
-        currentAmmo = maxAmmo;
-    }
-
-    // private void SetWeaponType()
-    // {
-    //     if(weapon == WeaponType.pistol)
-    //     {
-            
-    //     }
-    //     else if(weapon == WeaponType.fuzil)
-    //     {
-
-    //     }
-    // }
-    
     private void Update()
     {
         HandleGunRotation();
         HandleGunShooting();
-    }
-    private void HandleGunAmmo()
-    {
-        currentAmmo = currentAmmo -1;
     }
 
     private void HandleGunRotation()
@@ -87,11 +46,7 @@ public class PlayerAimAndShoot : MonoBehaviour
     {
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            if(currentAmmo > 0)
-            {
-                bulletInst = Instantiate(bullet, bulletSpawnPoint.position, gun.transform.rotation);
-                HandleGunAmmo();
-            }
+                weapon.Shoot();
             
         }
     }

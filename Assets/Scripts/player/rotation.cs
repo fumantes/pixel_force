@@ -5,10 +5,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerAimAndShoot : MonoBehaviour
 {
-    private Weapons weapon;
-    [SerializeField] private GameObject gun;
-    
-    [SerializeField] private GameObject bullet;
+    [SerializeField] private Weapons weapon;
+    [SerializeField] private GameObject gun; //sprite   
 
     private Vector2 worldPosition;
     private Vector2 direction;
@@ -17,6 +15,7 @@ public class PlayerAimAndShoot : MonoBehaviour
     {
         HandleGunRotation();
         HandleGunShooting();
+        // HandleAim();
     }
 
     private void HandleGunRotation()

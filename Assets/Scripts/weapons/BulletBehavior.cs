@@ -11,8 +11,6 @@ public class BulletBehavior : MonoBehaviour
     [SerializeField] private float physicsBulletSpeed = 17.5f;
     [SerializeField] private float physicsBulletGravity = 3f;
 
-    [SerializeField] public float normalBulletDamage = 1f;
-    [SerializeField] public float physicsBulletDamage = 10f;
     private Rigidbody2D rb;
 
     private float damage;
@@ -25,7 +23,7 @@ public class BulletBehavior : MonoBehaviour
 
     public BulletType bulletType;
 
-    private void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
 
@@ -56,7 +54,7 @@ public class BulletBehavior : MonoBehaviour
             //damage = physicsBulletDamage;
 
         }
-        damage = dmg
+        damage = dmg;
 
     }
 

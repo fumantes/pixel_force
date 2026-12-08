@@ -4,8 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 public class Weapons : MonoBehaviour
 {
-
-    private GameObject bulletInst;
+    [Header("Prefab Presets")]
     [SerializeField] private GameObject gun;
     [SerializeField] private Transform bulletSpawnPoint;// serializar a distancia do eixo da arma
 
@@ -14,10 +13,11 @@ public class Weapons : MonoBehaviour
     [SerializeField] private int fireRate;
     [SerializeField] private float damage;
     [SerializeField] private float reloadTime;
-    [SerializeField] private float apread;
+    [SerializeField] private float bulletSpread;
+    [SerializeField] private float zoom;
 
+    private BulletBehavior bulletInst;
     public BulletBehavior bullet;
-    private WeaponType weapon;
 
     private int currentAmmo;
     private bool isReloading;
@@ -27,30 +27,18 @@ public class Weapons : MonoBehaviour
         currentAmmo = maxAmmo;
     }
 
-    private void SetWeaponType()
-    {
-        if(weapon == WeaponType.pistol)
-        {
-            bulletInst.InitializeBulletStats(1);  
-        }
-        else if(weapon == WeaponType.fuzil)
-        {
-            bulletInst.InitializeBulletStats(10);
-        }
-    }
-
     public void Shoot()
     {
         if(currentAmmo > 0)
         {
             bulletInst = Instantiate(bullet, bulletSpawnPoint.position, gun.transform.rotation);
+            bulletInst.InitializeBulletStats(damage);
             HandleGunAmmo();
-        }
-        
+        } 
     }
 
     private void HandleGunAmmo()
     {
-        currentAmmo = currentAmmo -1;
+        currentAmmo -= 1;
     }
 }

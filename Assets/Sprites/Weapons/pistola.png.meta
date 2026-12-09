@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6765a74f1286c1f439220a24f8c8df47
+guid: 1dab8499e6b3e2021b00f7ba175bd4ef
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4965199886648780354
-    second: MockUp-01_0
+      213: 406669477784765343
+    second: pistola_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MockUp-01_0
+      name: pistola_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1920
-        height: 1280
+        x: 59
+        y: 109
+        width: 212
+        height: 102
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eb95d758201181bb0800000000000000
-      internalID: -4965199886648780354
+      spriteID: f93ca544cb7c4a500800000000000000
+      internalID: 406669477784765343
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      MockUp-01_0: -4965199886648780354
+      pistola_0: 406669477784765343
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

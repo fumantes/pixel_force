@@ -5,7 +5,6 @@ using UnityEngine.Rendering;
 
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(BoxCollider2D))]
-[RequireComponent(typeof(Rigidbody2D))]
 public class Player : MonoBehaviour
 {   
     public int vida, armadura, qtdArremessaveis;
@@ -20,8 +19,9 @@ public class Player : MonoBehaviour
     void Start()
     {
         gameObject.tag = "Player";
-        vida = 10;
-        armadura = 5;
+        // vida = 10;
+        // armadura = 5;
+        qtdArremessaveis = 2;
     }
 
     // Update is called once per frame
@@ -37,6 +37,9 @@ public class Player : MonoBehaviour
         return armadura;
     }
 
+    public void colectGranada(int num){
+        qtdArremessaveis += num;
+    }
     public void tomaDano(int dano){
         armadura -= dano;
         if(armadura < 0){

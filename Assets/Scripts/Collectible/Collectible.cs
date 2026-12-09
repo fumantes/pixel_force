@@ -31,8 +31,11 @@ public class Collectible : MonoBehaviour
         }
 
         boxCollider.isTrigger = collectibleConfig.isTrigger;
-        boxCollider.size = collectibleConfig.colliderSize;
-        boxCollider.offset = collectibleConfig.colliderOffset;
+        if (spriteRenderer.sprite != null)
+        {
+            boxCollider.size = spriteRenderer.sprite.bounds.size;
+            boxCollider.offset = spriteRenderer.sprite.bounds.center;
+        }
     }
 
 
@@ -41,19 +44,19 @@ public class Collectible : MonoBehaviour
         if (outro.gameObject.CompareTag("Player")){
             if(autopick){
                 Player player = outro.gameObject.GetComponent<Player>();
-            switch (id[0])
-            {
-                case '2':
+            // switch (id[0])
+            // {
+            //     case '2':
                     switch(id.Substring(1)){
                         //medKit
                         case "00": 
-                         Debug.Log("Entrou no medkit");
                         // não usa se tiver no max
                             if (Player.VIDAMAX == player.getVida()) break;
                             player.curaVida(effect);
                             Destroy(gameObject);
                             Debug.Log(player.getVida());
                             break;
+                            
                         // colete
                         case "01":
                             // não usa se tiver no max
@@ -61,15 +64,30 @@ public class Collectible : MonoBehaviour
                             player.setArmadura(effect);
                             Destroy(gameObject);
                             break;
+
+                        case "02":
+                            // ammo
+                            
+                            break;
+
+                        case "03":
+                            // speed bonus
+                            break;
+
+                        case "04":
+                            player.colectGranada(2);
+                            Destroy(gameObject);
+                            break;
+
                         default:
                             Debug.Log("Collectible não encontrado: " + id);
                             break;
-                    }
-                    break;
+                //     }
+                //     break;
 
-                default:
-                    Debug.Log("Collectible não encontrado(id do grupo): " + id);
-                    break;
+                // default:
+                //     Debug.Log("Collectible não encontrado(id do grupo): " + id);
+                //     break;
             }
             } 
         }

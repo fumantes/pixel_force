@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 7302305491674360915}
   - component: {fileID: 3727012868066123635}
   m_Layer: 0
-  m_Name: pistola
+  m_Name: Pistola
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

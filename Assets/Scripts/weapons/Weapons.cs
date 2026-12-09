@@ -1,7 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
+
 public class Weapons : MonoBehaviour
 {
     [Header("Prefab Presets")]
@@ -10,11 +13,17 @@ public class Weapons : MonoBehaviour
 
     [Header("Weapon Stats")]
     [SerializeField] private int maxAmmo;
+    [SerializeField] private int magazineAmmo;
     [SerializeField] private int fireRate;
     [SerializeField] private float damage;
     [SerializeField] private float reloadTime;
     [SerializeField] private float bulletSpread;
     [SerializeField] private float zoom;
+
+    [Header("Pick Up Stuff")]
+    [SerializeField] private Text pickUpText;
+
+    private bool pickUpAllowed;
 
     private BulletBehavior bulletInst;
     public BulletBehavior bullet;
@@ -24,7 +33,34 @@ public class Weapons : MonoBehaviour
 
     private void Start()
     {
+        pickUpText.GameObject.SetActive(false);
         currentAmmo = maxAmmo;
+    }
+    private void Update()
+    {
+      if(pickUpAllowed && Input.GetKeyDown(KeyCode.E))
+        PickUp();
+    }
+    
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+      if(collision.GameObject.name.Equals("Player"))
+      {
+        pickUpText.GameObject.SetActive(true);
+        pickUpAllowed = true;
+      }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.GameObject.name.Equals("Player"))
+        {
+            pickUpText.GameObject.SetActive(false);
+            pickUpAllowed = false;
+        }
+    }
+    private void PickUp()
+    {
+      Destroy(GameObject);
     }
 
     public void Shoot()

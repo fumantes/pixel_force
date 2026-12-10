@@ -20,48 +20,34 @@ public class Weapons : MonoBehaviour
     [SerializeField] private float bulletSpread;
     [SerializeField] private float zoom;
 
-    // [Header("Pick Up Stuff")]
-    // [SerializeField] private Text pickUpText;
-
-    // private bool pickUpAllowed;
-
     private BulletBehavior bulletInst;
     public BulletBehavior bullet;
-
     private int currentAmmo;
     private bool isReloading;
 
     private void Start()
     {
-        // pickUpText.GameObject.SetActive(false);
         currentAmmo = maxAmmo;
     }
-    // private void Update()
-    // {
-    //   if(pickUpAllowed && Input.GetKeyDown(KeyCode.E))
-    //     PickUp();
-    // }
     
-    // private void OnTriggerEnter2D(Collider2D collision)
-    // {
-    //   if(collision.GameObject.name.Equals("Player"))
-    //   {
-    //     pickUpText.GameObject.SetActive(true);
-    //     pickUpAllowed = true;
-    //   }
-    // }
-    // private void OnTriggerExit2D(Collider2D collision)
-    // {
-    //     if (collision.GameObject.name.Equals("Player"))
-    //     {
-    //         pickUpText.GameObject.SetActive(false);
-    //         pickUpAllowed = false;
-    //     }
-    // }
-    // private void PickUp()
-    // {
-    //   Destroy(GameObject);
-    // }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+      if(collision.tag == "Player")
+      {
+        PlayerWeaponInventory inventario = collision.GetComponent<PlayerWeaponInventory>();
+        if (inventario != null)
+            inventario.SetNearbyWeapon(this);
+      }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.tag == "Player")
+        {
+            PlayerWeaponInventory inventario = collision.GetComponent<PlayerWeaponInventory>();
+            if (inventario != null)
+                inventario.ClearNearbyWeapon(this);
+        }
+    }
 
     public void Shoot()
     {
@@ -78,3 +64,4 @@ public class Weapons : MonoBehaviour
         currentAmmo -= 1;
     }
 }
+

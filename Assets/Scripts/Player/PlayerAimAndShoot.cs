@@ -43,10 +43,13 @@ public class PlayerAimAndShoot : MonoBehaviour
 
     private void HandleGunShooting()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.isPressed)
         {
-                weapon.Shoot();
-            
+                weapon.Shoot();   
+        }
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+                weapon.Reload();
         }
     }
 

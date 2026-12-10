@@ -23,11 +23,13 @@ public class Weapons : MonoBehaviour
     private BulletBehavior bulletInst;
     public BulletBehavior bullet;
     private int currentAmmo;
+    private int currentMagazineAmmo;
     private bool isReloading;
 
     private void Start()
     {
         currentAmmo = maxAmmo;
+        currentMagazineAmmo = magazineAmmo;
     }
     
     private void OnTriggerEnter2D(Collider2D collision)
@@ -51,13 +53,31 @@ public class Weapons : MonoBehaviour
 
     public void Shoot()
     {
-        if(currentAmmo > 0)
+        if(currentAmmo > 0 && !isReloading)
         {
             bulletInst = Instantiate(bullet, bulletSpawnPoint.position, gun.transform.rotation);
             bulletInst.InitializeBulletStats(damage);
             HandleGunAmmo();
         } 
     }
+    public void Reload()
+    {
+        int reloadNeeded = maxAmmo-currentAmmo;
+        if(!isReloading && currentMagazineAmmo > 0 && currentAmmo == maxAmmo)
+        {
+            StartCoroutine(ReloadingWait());
+            int reloadAmount = Mathf.Min(reloadNeeded,currentMagazineAmmo); 
+            currentAmmo += reloadAmount;            
+            currentMagazineAmmo -= reloadAmount;
+            isReloading = false;
+        }     
+    }
+    
+    private IEnumerator ReloadingWait()
+    {
+        isReloading = true;
+        yield return new WaitForSeconds(reloadTime);
+}
 
     private void HandleGunAmmo()
     {

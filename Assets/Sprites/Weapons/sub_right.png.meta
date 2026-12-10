@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 947aba37136bd977ca456eac03c5e6fe
+guid: 56e9191527bc833e68ecdead47fd44e6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -9114717985704236574
-    second: submachinigun_0
+      213: -1363600413908483198
+    second: sub_right_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: submachinigun_0
+      name: sub_right_0
       rect:
         serializedVersion: 2
-        x: 59
-        y: 79
-        width: 212
-        height: 132
+        x: 0
+        y: 1
+        width: 16
+        height: 10
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2e92c3aa844028180800000000000000
-      internalID: -9114717985704236574
+      spriteID: 283c861f5a4831de0800000000000000
+      internalID: -1363600413908483198
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      submachinigun_0: -9114717985704236574
+      sub_right_0: -1363600413908483198
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

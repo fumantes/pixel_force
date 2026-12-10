@@ -14,7 +14,7 @@ public class Weapons : MonoBehaviour
     [Header("Weapon Stats")]
     [SerializeField] private int maxAmmo;
     [SerializeField] private int magazineAmmo;
-    [SerializeField] private int fireRate;
+    [SerializeField] private float fireRate; //bullets per second
     [SerializeField] private float damage;
     [SerializeField] private float reloadTime;
     [SerializeField] private float bulletSpread;
@@ -25,11 +25,15 @@ public class Weapons : MonoBehaviour
     private int currentAmmo;
     private int currentMagazineAmmo;
     private bool isReloading;
+    private float timeToShoot;
+    private bool canShoot;
 
     private void Start()
     {
         currentAmmo = maxAmmo;
         currentMagazineAmmo = magazineAmmo;
+        timeToShoot = 1/fireRate;
+        canShoot = true;
     }
     
     private void OnTriggerEnter2D(Collider2D collision)
@@ -53,31 +57,39 @@ public class Weapons : MonoBehaviour
 
     public void Shoot()
     {
-        if(currentAmmo > 0 && !isReloading)
+        if(currentAmmo > 0 && !isReloading && canShoot)
         {
             bulletInst = Instantiate(bullet, bulletSpawnPoint.position, gun.transform.rotation);
             bulletInst.InitializeBulletStats(damage);
             HandleGunAmmo();
+            StartCoroutine(ShootCooldown());
         } 
     }
     public void Reload()
     {
         int reloadNeeded = maxAmmo-currentAmmo;
-        if(!isReloading && currentMagazineAmmo > 0 && currentAmmo == maxAmmo)
+        if(!isReloading && currentMagazineAmmo > 0 && currentAmmo < maxAmmo)
         {
             StartCoroutine(ReloadingWait());
             int reloadAmount = Mathf.Min(reloadNeeded,currentMagazineAmmo); 
             currentAmmo += reloadAmount;            
             currentMagazineAmmo -= reloadAmount;
-            isReloading = false;
         }     
     }
-    
+
+    //search how to do that shi using deltatime
+    private IEnumerator ShootCooldown() 
+    {
+        canShoot = false;
+        yield return new WaitForSeconds(timeToShoot);
+        canShoot = true;
+}
     private IEnumerator ReloadingWait()
     {
         isReloading = true;
         yield return new WaitForSeconds(reloadTime);
-}
+        isReloading = false;
+    }
 
     private void HandleGunAmmo()
     {

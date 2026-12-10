@@ -5,8 +5,10 @@ using UnityEngine.InputSystem;
 
 public class PlayerAimAndShoot : MonoBehaviour
 {
-    [SerializeField] private Weapons weapon;
-    [SerializeField] private GameObject gun; //sprite   
+    private PlayerWeaponInventory weapon;
+    [SerializeField] private GameObject gun; //sprite
+    private PlayerMovement mv;
+
 
     private Vector2 worldPosition;
     private Vector2 direction;
@@ -16,6 +18,12 @@ public class PlayerAimAndShoot : MonoBehaviour
         HandleGunRotation();
         HandleGunShooting();
         // HandleAim();
+    }
+
+    private void Awake()
+    {
+        weapon = GetComponent<PlayerWeaponInventory>();
+        mv = GetComponent<PlayerMovement>();
     }
 
     private void HandleGunRotation()
@@ -32,10 +40,13 @@ public class PlayerAimAndShoot : MonoBehaviour
         if (angle > 90 || angle < -90)
         {
             localScale.y = -1f;
+            mv.setFacingDirection(true);
+
         }
         else
         {
             localScale.y = 1f;
+            mv.setFacingDirection(false);
         }
 
         gun.transform.localScale = localScale;
@@ -43,13 +54,17 @@ public class PlayerAimAndShoot : MonoBehaviour
 
     private void HandleGunShooting()
     {
-        if (Mouse.current.leftButton.isPressed)
+        if (weapon.WeaponOnHand != null)
         {
-                weapon.Shoot();   
-        }
-        if (Keyboard.current.rKey.wasPressedThisFrame)
-        {
-                weapon.Reload();
+
+            if (Mouse.current.leftButton.isPressed)
+            {
+                weapon.WeaponOnHand.Shoot();
+            }
+            if (Keyboard.current.rKey.wasPressedThisFrame)
+            {
+                weapon.WeaponOnHand.Reload();
+            }
         }
     }
 

@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    private SpriteRenderer sprite;
     private Vector2 moveInput;
     private Rigidbody2D body;
     private Animator animator;
@@ -25,7 +26,10 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
         currentSpeed = walkSpeed;
     }
-
+    void Awake()
+    {
+        sprite = GetComponent<SpriteRenderer>();
+    }
     void Update()
     {
         body.linearVelocity = new Vector2(moveInput.x * currentSpeed, body.linearVelocity.y);
@@ -39,7 +43,7 @@ public class PlayerMovement : MonoBehaviour
 
         animator.SetBool("isMoving", isMoving);
 
-        setFacingDirection(moveInput);
+        //setFacingDirection(moveInput);
     }
 
     void OnSprint(InputValue value)
@@ -49,24 +53,23 @@ public class PlayerMovement : MonoBehaviour
             isRunning = true;
             currentSpeed = runSpeed;
         }
-        else{ 
+        else
+        {
             isRunning = false;
             currentSpeed = walkSpeed;
         }
         animator.SetBool("isRunning", isRunning);
     }
-
-    void setFacingDirection(Vector2 moveInput)
+    // o char ta flipando, vamo adicionar feature de andar mais lento de costas?
+    public void setFacingDirection(bool facingRight)
     {
-
-        if (moveInput.x > 0 && !isFacingRight)
+        if (facingRight)
         {
-            transform.localScale *= new Vector2(-1, 1);
-            isFacingRight = true;
+            sprite.flipX = true;
         }
-        else if (moveInput.x < 0 && isFacingRight) {
-            transform.localScale *= new Vector2(-1, 1);
-            isFacingRight = false;
+        else
+        {
+            sprite.flipX = false;
         }
     }
 

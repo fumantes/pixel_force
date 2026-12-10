@@ -114,7 +114,7 @@ MonoBehaviour:
     m_Bits: 320
   physicsBulletSpeed: 17.5
   physicsBulletGravity: 3
-  bulletType: 1
+  bulletType: 0
 --- !u!50 &1169921233441331172
 Rigidbody2D:
   serializedVersion: 5

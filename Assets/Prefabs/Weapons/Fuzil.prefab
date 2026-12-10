@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4932123152344973581}
   - component: {fileID: 5181778091266301149}
   - component: {fileID: 1526177169511211341}
-  - component: {fileID: 4044088198917123488}
   - component: {fileID: 1947191260499968351}
   m_Layer: 0
   m_Name: Fuzil
@@ -118,20 +117,6 @@ MonoBehaviour:
   bulletSpread: 0
   zoom: 1.5
   bullet: {fileID: 1125183799642265247, guid: 300f600efd91f274597a8a6a05bef4f2, type: 3}
---- !u!114 &4044088198917123488
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2902983810782423979}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8476864efe2d9514bb780f27c21748db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAimAndShoot
-  weapon: {fileID: 1526177169511211341}
-  gun: {fileID: 2902983810782423979}
 --- !u!58 &1947191260499968351
 CircleCollider2D:
   m_ObjectHideFlags: 0

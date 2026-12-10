@@ -5,22 +5,19 @@ using UnityEngine.InputSystem;
 
 public class PlayerWeaponInventory : MonoBehaviour
 {
-     [SerializeField] private Transform weaponHolder;
+    //cada arma vai ter um weapon holder
+    [SerializeField] private Transform weaponHolder;
 
-     private Weapons[] slots = new Weapons[2];
-     private int currentSlot = 0;
-     private Weapons nearbyWeapon; 
+    private Weapons[] slots = new Weapons[2];
+    private int currentSlot = 0;
+    private Weapons nearbyWeapon;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public Weapons WeaponOnHand
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
+        get
+        {
+            return slots[currentSlot];
+        }
     }
 
     public void SetNearbyWeapon(Weapons weapon)
@@ -45,27 +42,54 @@ public class PlayerWeaponInventory : MonoBehaviour
         PickUp(nearbyWeapon);
     }
 
+    private void OnPrevious()
+    {
+        //ajeitar isso aqui que a variavel ta sendo atribuida duas vezes
+        currentSlot++;
+        currentSlot = currentSlot % slots.Length;
+        SelectSlot(currentSlot);
+    }
+
+    private void DropItem(Weapons weapon)
+    {
+        if (slots[currentSlot] != null)
+        {
+            weapon.transform.SetParent(null);
+            if (weapon.TryGetComponent<Collider2D>(out Collider2D col))
+            {
+                col.enabled = true;
+            }
+
+            slots[currentSlot] = null;
+        }
+    }
+
     private void PickUp(Weapons weapon)
     {
+
         int slotVazio = -1;
 
         for (int i = 0; i < slots.Length; i++)
         {
-            if(slots[i] == null)
+            if (slots[i] == null)
             {
                 slotVazio = i;
                 break;
             }
         }
 
-        if(slotVazio == -1) // mão cheia
+        if (slotVazio == -1) // mão cheia
         {
-            return;
+            //return;
+            DropItem(slots[currentSlot]);
+            slotVazio = currentSlot;
+
         }
+
 
         slots[slotVazio] = weapon; // adiciona arma no slot
 
-        weapon.transform.SetParent(weaponHolder, false);
+        weapon.transform.SetParent(weaponHolder, false); //o que eh esse false?
         weapon.transform.localPosition = Vector3.zero;
         weapon.transform.localRotation = Quaternion.identity;
         weapon.transform.localScale = Vector3.one;
@@ -82,7 +106,7 @@ public class PlayerWeaponInventory : MonoBehaviour
     {
         for (int i = 0; i < slots.Length; i++)
         {
-            if(slots[i] != null)
+            if (slots[i] != null)
             {
                 slots[i].gameObject.SetActive(i == index);
             }

@@ -127,4 +127,9 @@ public class PlayerWeaponInventory : MonoBehaviour
 
         currentSlot = index;
     }
+
+    public void pickAmmo(){
+        Weapons atWeapon = slots[currentSlot];
+        atWeapon.fillMagazineAmmo();
+    }
 }

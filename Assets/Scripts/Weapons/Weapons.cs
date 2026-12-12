@@ -14,16 +14,18 @@ public class Weapons : MonoBehaviour
     [Header("Weapon Stats")]
     [SerializeField] private int maxAmmo;
     [SerializeField] private int magazineAmmo;
+    [SerializeField] private int currentMagazineAmmo;
     [SerializeField] private float fireRate; //bullets per second
     [SerializeField] private float damage;
     [SerializeField] private float reloadTime;
     [SerializeField] private float bulletSpread;
     [SerializeField] private float zoom;
+    [SerializeField] private int currentAmmo;
 
     private BulletBehavior bulletInst;
     public BulletBehavior bullet;
-    private int currentAmmo;
-    private int currentMagazineAmmo;
+
+
     private bool isReloading;
     private float timeToShoot;
     private bool canShoot;
@@ -94,6 +96,10 @@ public class Weapons : MonoBehaviour
     private void HandleGunAmmo()
     {
         currentAmmo -= 1;
+    }
+
+    public void fillMagazineAmmo(){
+        currentMagazineAmmo = magazineAmmo;
     }
 }
 

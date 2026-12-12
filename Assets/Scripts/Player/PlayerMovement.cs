@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Assemblies;
 using UnityEngine.InputSystem;
@@ -10,16 +11,19 @@ public class PlayerMovement : MonoBehaviour
     private Animator animator;
 
     //intensidade dos movimentos
-    private float jumpForce = 6f;
-    private float walkSpeed = 3f;
-    private float runSpeed = 6f;
-    private float currentSpeed;
-
+    [Header("move Stats")]
+    [SerializeField] private float jumpForce = 6f;
+    [SerializeField] private float walkSpeed = 3f;
+    [SerializeField] private float runSpeed = 6f;
+    [SerializeField] private float currentSpeed;
 
     public bool isMoving = false;
     public bool isRunning = false;
     private bool isFacingRight = true;
     private bool isJumping = false;
+    public bool isBoosted = false;
+    private const int BOOST_TIME = 8;
+
     void Start()
     {
         body = GetComponent<Rigidbody2D>();
@@ -72,5 +76,34 @@ public class PlayerMovement : MonoBehaviour
             sprite.flipX = false;
         }
     }
+    
+    private void GiveBoost(int effect){
+        walkSpeed = (walkSpeed*effect)/100;
+        runSpeed = (runSpeed*effect)/100;
+        jumpForce = (jumpForce*effect)/100;
+        if(isRunning) currentSpeed = runSpeed;
+        else currentSpeed = walkSpeed;
+    }
 
+    private void RemoveBoost(int effect){
+        walkSpeed = (walkSpeed*100)/effect;
+        runSpeed = (runSpeed*100)/effect;
+        jumpForce = (jumpForce*100)/effect;
+        if(isRunning) currentSpeed = runSpeed;
+        else currentSpeed = walkSpeed;
+    }
+
+    private IEnumerator CountBoost(int effect){
+        isBoosted = true;
+        Debug.Log(isBoosted);
+        GiveBoost(effect);
+        yield return new WaitForSeconds(BOOST_TIME);
+        RemoveBoost(effect);
+        isBoosted = false;
+        Debug.Log(isBoosted);
+    }
+
+    public void pickMoveBoost(int effect){
+        StartCoroutine(CountBoost(effect));
+    }
 }

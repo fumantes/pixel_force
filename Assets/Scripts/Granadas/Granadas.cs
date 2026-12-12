@@ -6,16 +6,16 @@ using System.Collections;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Granadas : MonoBehaviour
 {
-    private float tempoExplodir = 2f;   
+    private float tempoExplodir = 5f;   
     private const float raio = 5f;
     private const float danoBase = 100;
 
     public Color originalColor;
     private Color flashColor = Color.red;
 
-    SpriteRenderer spriteRenderer;
-    BoxCollider2D boxCollider;
-    Rigidbody2D rigidBody;
+    private SpriteRenderer spriteRenderer;
+    private BoxCollider2D boxCollider;
+    private Rigidbody2D rigidBody;
     private Animator animator;
 
     void Awake(){
@@ -59,17 +59,19 @@ public class Granadas : MonoBehaviour
         tDecorrido += tAtual * 0.5f;
     }
 
-    spriteRenderer.color = flashColor;
+    spriteRenderer.color = originalColor;
 }
 
     private IEnumerator ContagemRegressiva()
     {
         yield return new WaitForSeconds(tempoExplodir);
-        animator.SetBool("isCounting", false);
         Explodir();
     }
 
     void Explodir(){
+
+        animator.SetTrigger("Explodir");
+        float diametro = 2f*raio;
 
         Collider2D[] atingidos = Physics2D.OverlapCircleAll(transform.position, raio);
 
@@ -78,7 +80,8 @@ public class Granadas : MonoBehaviour
         Vector2 direcao;
         Rigidbody2D alvoRb;
 
-        Debug.Log(atingidos);
+        transform.localScale = new Vector3(diametro, diametro, 1f);
+        transform.rotation = Quaternion.identity;
 
         foreach (Collider2D alvo in atingidos)
         {   
@@ -103,6 +106,7 @@ public class Granadas : MonoBehaviour
             }
         }
 
-        Destroy(gameObject);
+        Destroy(gameObject, 0.25f);
     }
 }
+

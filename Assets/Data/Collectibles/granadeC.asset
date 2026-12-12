@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0f0c7a630bf5311ab8af44dc5795134, type: 3}
+  m_Name: granadeC
+  m_EditorClassIdentifier: Assembly-CSharp::CollectibleObj
+  id: 204
+  autopick: 1
+  icon: {fileID: -8267361930450695602, guid: aa78439860a1da8ec8537b7d8e8bc214, type: 3}
+  effect: 2
+  itemTag: Collectible
+  isTrigger: 1

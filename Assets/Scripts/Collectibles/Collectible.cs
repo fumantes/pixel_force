@@ -67,15 +67,21 @@ public class Collectible : MonoBehaviour
 
                         case "02":
                             // ammo
-                            
+                            PlayerWeaponInventory holder = outro.gameObject.GetComponent<PlayerWeaponInventory>();
+                            holder.pickAmmo();
+                            Destroy(gameObject);
                             break;
 
                         case "03":
                             // speed bonus
+                            PlayerMovement moves = outro.gameObject.GetComponent<PlayerMovement>();
+                            if (moves.isBoosted) break;
+                            moves.pickMoveBoost(effect);
+                            Destroy(gameObject);
                             break;
 
                         case "04":
-                            player.colectGranada(2);
+                            player.colectGranada(effect);
                             Destroy(gameObject);
                             break;
 

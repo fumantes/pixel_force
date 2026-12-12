@@ -33,13 +33,26 @@ public class PlayerWeaponInventory : MonoBehaviour
         }
     }
 
-    void OnInteract(InputValue value)
+    void Update()
     {
-        if (nearbyWeapon == null)
+        HandleInput();
+    }
+
+    private void HandleInput()
+    {
+        if (Keyboard.current.eKey.isPressed)
         {
-            return;
+            if (nearbyWeapon == null)
+            {
+                return;
+            }
+            PickUp(nearbyWeapon);
         }
-        PickUp(nearbyWeapon);
+        if (Keyboard.current.tKey.isPressed)
+        {
+            DropItem(slots[currentSlot]);
+        }
+
     }
 
     private void OnPrevious()

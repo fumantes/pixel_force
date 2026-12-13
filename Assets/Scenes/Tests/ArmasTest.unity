@@ -338,6 +338,43 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAimAndShoot
   gun: {fileID: 349283016}
+--- !u!70 &368686815
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368686795}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.0015950494, y: -0.003382148}
+  m_Size: {x: 0.111431174, y: 0.14323576}
+  m_Direction: 0
 --- !u!1 &481287647 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2902983810782423979, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
@@ -1159,8 +1196,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5591532180236248609, guid: f20c48c85005655438b4c9f76c54757d, type: 3}
-      insertIndex: 8
+      insertIndex: 6
       addedObject: {fileID: 368686805}
+    - targetCorrespondingSourceObject: {fileID: 5591532180236248609, guid: f20c48c85005655438b4c9f76c54757d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 368686815}
   m_SourcePrefab: {fileID: 100100000, guid: f20c48c85005655438b4c9f76c54757d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

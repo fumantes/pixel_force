@@ -9,34 +9,43 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 moveInput;
     private Rigidbody2D body;
     private Animator animator;
+    private TouchingDirections touchingDirections;
 
     //intensidade dos movimentos
     [Header("move Stats")]
     [SerializeField] private float jumpForce = 6f;
     [SerializeField] private float walkSpeed = 3f;
     [SerializeField] private float runSpeed = 6f;
+    [SerializeField] private float wallSlideSpeed = 0.7f;
     [SerializeField] private float currentSpeed;
 
     public bool isMoving = false;
     public bool isRunning = false;
-    private bool isFacingRight = true;
-    private bool isJumping = false;
     public bool isBoosted = false;
     private const int BOOST_TIME = 8;
 
     void Start()
     {
-        body = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
         currentSpeed = walkSpeed;
     }
     void Awake()
     {
+        body = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
+        touchingDirections = GetComponent<TouchingDirections>();
     }
     void Update()
     {
-        body.linearVelocity = new Vector2(moveInput.x * currentSpeed, body.linearVelocity.y);
+        float velocidadeY = body.linearVelocity.y;
+
+        if (touchingDirections.IsOnWall && !touchingDirections.IsGrounded && velocidadeY < -wallSlideSpeed)
+        {
+            velocidadeY = -wallSlideSpeed;
+        }
+        body.linearVelocity = new Vector2(moveInput.x * currentSpeed, velocidadeY);
+
+        animator.SetFloat("yVelocity", body.linearVelocity.y);
     }
 
     void OnMove(InputValue value)
@@ -47,36 +56,38 @@ public class PlayerMovement : MonoBehaviour
 
         animator.SetBool("isMoving", isMoving);
 
+
         //setFacingDirection(moveInput);
     }
 
     void OnSprint(InputValue value)
     {
-        if (value.isPressed)
+        if (value.isPressed && !touchingDirections.IsOnWall && touchingDirections.IsGrounded)
         {
             isRunning = true;
             currentSpeed = runSpeed;
         }
-        else
+        else if (!value.isPressed && !touchingDirections.IsOnWall && touchingDirections.IsGrounded)
         {
             isRunning = false;
             currentSpeed = walkSpeed;
         }
         animator.SetBool("isRunning", isRunning);
     }
-    // o char ta flipando, vamo adicionar feature de andar mais lento de costas?
-    public void setFacingDirection(bool facingRight)
-    {
-        if (facingRight)
+
+    void OnJump(InputValue value) { 
+        if (value.isPressed && touchingDirections.IsGrounded)
         {
-            sprite.flipX = true;
+            animator.SetTrigger("jump");
+            body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
         }
-        else
-        {
-            sprite.flipX = false;
-        }
-    }
     
+    }
+    public void setFacingDirection(bool facingLeft)
+    {
+        sprite.flipX = facingLeft;
+    }
+
     private void GiveBoost(int effect){
         walkSpeed = (walkSpeed*effect)/100;
         runSpeed = (runSpeed*effect)/100;

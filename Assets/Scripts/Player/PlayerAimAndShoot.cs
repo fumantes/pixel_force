@@ -8,6 +8,7 @@ public class PlayerAimAndShoot : MonoBehaviour
     private PlayerWeaponInventory weapon;
     [SerializeField] private GameObject gun; //sprite
     private PlayerMovement mv;
+    private TouchingDirections touchingDirections;
 
 
     private Vector2 worldPosition;
@@ -24,6 +25,7 @@ public class PlayerAimAndShoot : MonoBehaviour
     {
         weapon = GetComponent<PlayerWeaponInventory>();
         mv = GetComponent<PlayerMovement>();
+        touchingDirections = GetComponent<TouchingDirections>();
     }
 
     private void HandleGunRotation()
@@ -40,16 +42,28 @@ public class PlayerAimAndShoot : MonoBehaviour
         if (angle > 90 || angle < -90)
         {
             localScale.y = -1f;
-            mv.setFacingDirection(true);
 
         }
         else
         {
             localScale.y = 1f;
-            mv.setFacingDirection(false);
         }
 
         gun.transform.localScale = localScale;
+
+        // movimento do player
+        if (touchingDirections != null && touchingDirections.IsOnWall && !touchingDirections.IsGrounded)
+        {
+            bool wallOnRight = touchingDirections.WallOppositeDirection < 0;
+            mv.setFacingDirection(wallOnRight);
+        }
+        else
+        {
+            if (angle > 90 || angle < -90)
+                mv.setFacingDirection(true);
+            else
+                mv.setFacingDirection(false);
+        }
     }
 
     private void HandleGunShooting()

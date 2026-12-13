@@ -16,7 +16,7 @@ public class Weapons : MonoBehaviour
     [SerializeField] private int magazineAmmo;
     [SerializeField] private int currentMagazineAmmo;
     [SerializeField] private float fireRate; //bullets per second
-    [SerializeField] private float damage;
+    [SerializeField] private int damage;
     [SerializeField] private float reloadTime;
     [SerializeField] private float bulletSpread;
     [SerializeField] private float zoom;

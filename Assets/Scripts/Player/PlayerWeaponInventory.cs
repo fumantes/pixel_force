@@ -105,7 +105,7 @@ public class PlayerWeaponInventory : MonoBehaviour
         weapon.transform.SetParent(weaponHolder, false); //o que eh esse false?
         weapon.transform.localPosition = Vector3.zero;
         weapon.transform.localRotation = Quaternion.identity;
-        weapon.transform.localScale = Vector3.one;
+        // weapon.transform.localScale = Vector3.one;
 
         weapon.GetComponent<Collider2D>().enabled = false;
 

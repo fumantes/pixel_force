@@ -13,7 +13,7 @@ public class BulletBehavior : MonoBehaviour
 
     private Rigidbody2D rb;
 
-    private float damage;
+    private int damage;
 
     public enum BulletType
     {
@@ -41,7 +41,7 @@ public class BulletBehavior : MonoBehaviour
         }
     }
 
-    public void InitializeBulletStats(float dmg)
+    public void InitializeBulletStats(int dmg)
     {
         if(bulletType == BulletType.Normal)
         {

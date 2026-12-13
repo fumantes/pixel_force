@@ -101,8 +101,7 @@ public class Granadas : MonoBehaviour
             }
 
             IDamageable interface_dano =  alvo.GetComponent<IDamageable>();
-            if
-            if (interface_dano)
+            if (interface_dano != null)
             {   
                 interface_dano.Damage(dano);
             }

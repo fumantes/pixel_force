@@ -10,17 +10,26 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D body;
     private Animator animator;
     private TouchingDirections touchingDirections;
+    private CapsuleCollider2D collider;
+
+    private Vector2 standingSize;
+    private Vector2 standingOffset;
+
+    private Vector2 crouchingSize = new Vector2(0.7f, 0.1f);
+    private Vector2 crouchingOffset = new Vector2(0f, -0.04f);
 
     //intensidade dos movimentos
     [Header("move Stats")]
     [SerializeField] private float jumpForce = 6f;
     [SerializeField] private float walkSpeed = 3f;
+    [SerializeField] private float crounchingSpeed = 2f;
     [SerializeField] private float runSpeed = 6f;
     [SerializeField] private float wallSlideSpeed = 0.7f;
     [SerializeField] private float currentSpeed;
 
     public bool isMoving = false;
     public bool isRunning = false;
+    public bool isCrouching = false;
     public bool isFacingRight = true;
     private bool isJumping = false;
     public bool isBoosted = false;
@@ -36,6 +45,10 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
         touchingDirections = GetComponent<TouchingDirections>();
+        collider = GetComponent<CapsuleCollider2D>();
+
+        standingSize = collider.size;
+        standingOffset = collider.offset;
     }
     void Update()
     {
@@ -58,18 +71,17 @@ public class PlayerMovement : MonoBehaviour
 
         animator.SetBool("isMoving", isMoving);
 
-
         //setFacingDirection(moveInput);
     }
 
     void OnSprint(InputValue value)
     {
-        if (value.isPressed && !touchingDirections.IsOnWall && touchingDirections.IsGrounded)
+        if (value.isPressed && !touchingDirections.IsOnWall && touchingDirections.IsGrounded && !isCrouching)
         {
             isRunning = true;
             currentSpeed = runSpeed;
         }
-        else if (!value.isPressed && !touchingDirections.IsOnWall && touchingDirections.IsGrounded)
+        else if (!value.isPressed && !touchingDirections.IsOnWall && touchingDirections.IsGrounded && !isCrouching)
         {
             isRunning = false;
             currentSpeed = walkSpeed;
@@ -78,13 +90,32 @@ public class PlayerMovement : MonoBehaviour
     }
 
     void OnJump(InputValue value) { 
-        if (value.isPressed && touchingDirections.IsGrounded)
+        if (value.isPressed && touchingDirections.IsGrounded && !isCrouching)
         {
             animator.SetTrigger("jump");
             body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
         }
-    
+    }
 
+    void OnCrouch(InputValue value)
+    {
+        if (value.isPressed && touchingDirections.IsGrounded && !isRunning)
+        {
+            currentSpeed = crounchingSpeed;
+            isCrouching = true;
+
+            collider.size = crouchingSize;
+            collider.offset = crouchingOffset;
+        }
+        else if (!value.isPressed && touchingDirections.IsGrounded && !isRunning)
+        {
+            currentSpeed = walkSpeed;
+            isCrouching = false;
+
+            collider.size = standingSize; 
+            collider.offset = standingOffset;
+        }
+        animator.SetBool("isCrouching", isCrouching);
     }
     public void setFacingDirection(bool facingLeft)
     {

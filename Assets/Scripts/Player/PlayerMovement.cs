@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    private SpriteRenderer sprite;
+    public SpriteRenderer sprite;
     private Vector2 moveInput;
     private Rigidbody2D body;
     private Animator animator;
@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
 
     public bool isMoving = false;
     public bool isRunning = false;
-    private bool isFacingRight = true;
+    public bool isFacingRight = true;
     private bool isJumping = false;
     public bool isBoosted = false;
     private const int BOOST_TIME = 8;
@@ -77,6 +77,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
     
+    // Boost
     private void GiveBoost(int effect){
         walkSpeed = (walkSpeed*effect)/100;
         runSpeed = (runSpeed*effect)/100;

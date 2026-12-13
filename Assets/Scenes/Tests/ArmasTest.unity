@@ -338,6 +338,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAimAndShoot
   gun: {fileID: 349283016}
+  granadaPrefab: {fileID: 3631726336205677685, guid: 70a1aa1fde1aabf7686e0dddaaa8ddd4, type: 3}
+  testeVal: 5
 --- !u!1 &481287647 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2902983810782423979, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}

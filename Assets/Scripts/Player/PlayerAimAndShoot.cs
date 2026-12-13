@@ -8,11 +8,19 @@ public class PlayerAimAndShoot : MonoBehaviour
     private PlayerWeaponInventory weapon;
     [SerializeField] private GameObject gun; //sprite
     private PlayerMovement mv;
+    private Player player;
 
 
     private Vector2 worldPosition;
     private Vector2 direction;
     private float angle;
+
+    // granadas
+    private float tempoInicio;
+    private bool grenadePress = false;
+    public Granadas granadaPrefab;
+    private Granadas granadaIns;
+
     private void Update()
     {
         HandleGunRotation();
@@ -20,10 +28,15 @@ public class PlayerAimAndShoot : MonoBehaviour
         // HandleAim();
     }
 
+    private void FixedUpdate(){
+
+    }
+
     private void Awake()
     {
         weapon = GetComponent<PlayerWeaponInventory>();
         mv = GetComponent<PlayerMovement>();
+        player = GetComponent<Player>();
     }
 
     private void HandleGunRotation()
@@ -65,6 +78,32 @@ public class PlayerAimAndShoot : MonoBehaviour
             {
                 weapon.WeaponOnHand.Reload();
             }
+        }
+    }
+
+    private void OnGrenade(InputValue value)
+    {
+        if (value.isPressed && player.qtdArremessaveis > 0)
+        {
+            tempoInicio = Time.time;
+            grenadePress = true;
+        }
+        else if (!value.isPressed && grenadePress)
+        {
+            float tempoPress = Time.time - tempoInicio;
+            grenadePress = false;
+
+            player.qtdArremessaveis--;
+
+            float offsetX = (mv.sprite.bounds.extents.x + 0.1f) * gun.transform.localScale.y;
+            Vector2 spawn = (Vector2)transform.position + new Vector2(offsetX, 0.2f);
+
+            Granadas granadaIns = Instantiate(granadaPrefab, spawn, Quaternion.identity);
+            Rigidbody2D rbg = granadaIns.GetComponent<Rigidbody2D>();
+
+            float forcaFinal = 5f + (2.5f * tempoPress);
+            rbg.AddForce(direction.normalized * forcaFinal, ForceMode2D.Impulse);
+            rbg.AddTorque(-2f * lado, ForceMode2D.Impulse);
         }
     }
 

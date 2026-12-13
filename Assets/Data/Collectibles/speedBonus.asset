@@ -12,11 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0f0c7a630bf5311ab8af44dc5795134, type: 3}
   m_Name: speedBonus
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleObj
-  id: 200
+  id: 203
   autopick: 1
-  icon: {fileID: -2442376644214155571, guid: 2b8cd5a6401794cbb809cebbb47cd5a9, type: 3}
-  effect: 60
+  icon: {fileID: 3207372165212617614, guid: 2b8cd5a6401794cbb809cebbb47cd5a9, type: 3}
+  effect: 150
   itemTag: Collectible
   isTrigger: 1
-  colliderSize: {x: 0.2157068, y: 0.2239351}
-  colliderOffset: {x: 0, y: 0}

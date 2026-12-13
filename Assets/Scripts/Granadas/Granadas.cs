@@ -38,29 +38,29 @@ public class Granadas : MonoBehaviour
     }
 
    private IEnumerator Piscar()
-{
-    float tDecorrido = 0f;
-    float tInicial = 0.4f;
-    float tFinal = 0.05f;
-
-    float t, tAtual;
-
-    while (tDecorrido < tempoExplodir)
     {
-        t = tDecorrido / tempoExplodir;
-        tAtual = Mathf.Lerp(tInicial, tFinal, t * t);
+        float tDecorrido = 0f;
+        float tInicial = 0.4f;
+        float tFinal = 0.05f;
 
-        spriteRenderer.color = flashColor;
-        yield return new WaitForSeconds(tAtual * 0.5f);
-        tDecorrido += tAtual * 0.5f;
+        float t, tAtual;
+
+        while (tDecorrido < tempoExplodir)
+        {
+            t = tDecorrido / tempoExplodir;
+            tAtual = Mathf.Lerp(tInicial, tFinal, t * t);
+
+            spriteRenderer.color = flashColor;
+            yield return new WaitForSeconds(tAtual * 0.5f);
+            tDecorrido += tAtual * 0.5f;
+
+            spriteRenderer.color = originalColor;
+            yield return new WaitForSeconds(tAtual * 0.5f);
+            tDecorrido += tAtual * 0.5f;
+        }
 
         spriteRenderer.color = originalColor;
-        yield return new WaitForSeconds(tAtual * 0.5f);
-        tDecorrido += tAtual * 0.5f;
     }
-
-    spriteRenderer.color = originalColor;
-}
 
     private IEnumerator ContagemRegressiva()
     {

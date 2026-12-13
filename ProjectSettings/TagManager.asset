@@ -16,7 +16,7 @@ TagManager:
   - Ground
   - Bullet
   - Enemy
-  - 
+  - Wall
   - 
   - 
   - 
@@ -42,6 +42,9 @@ TagManager:
   m_SortingLayers:
   - name: Background
     uniqueID: 2260317685
+    locked: 0
+  - name: Ground
+    uniqueID: 2446701995
     locked: 0
   - name: Default
     uniqueID: 0

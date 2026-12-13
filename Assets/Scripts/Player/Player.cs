@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 // colocar parametros de velocidade dentro de moviment?
 
 [RequireComponent(typeof(SpriteRenderer))]
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IDamageable
 {
     public int vida, armadura, qtdArremessaveis;
     private bool adrenalina, noChao, agachado, moving;
@@ -44,7 +44,7 @@ public class Player : MonoBehaviour
     {
         qtdArremessaveis += num;
     }
-    public void tomaDano(int dano)
+    public void Damage(int dano)
     {
         armadura -= dano;
         if (armadura < 0)

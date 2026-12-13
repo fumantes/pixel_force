@@ -21,11 +21,8 @@ public class PlayerMovement : MonoBehaviour
 
     public bool isMoving = false;
     public bool isRunning = false;
-<<<<<<< HEAD
     public bool isFacingRight = true;
     private bool isJumping = false;
-=======
->>>>>>> 7c5295628004f0243a8a44f904fcbb1bcdaeee53
     public bool isBoosted = false;
     private const int BOOST_TIME = 8;
 
@@ -87,16 +84,14 @@ public class PlayerMovement : MonoBehaviour
             body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
         }
     
-<<<<<<< HEAD
-    // Boost
-=======
+
     }
     public void setFacingDirection(bool facingLeft)
     {
         sprite.flipX = facingLeft;
     }
 
->>>>>>> 7c5295628004f0243a8a44f904fcbb1bcdaeee53
+    // Boost
     private void GiveBoost(int effect){
         walkSpeed = (walkSpeed*effect)/100;
         runSpeed = (runSpeed*effect)/100;

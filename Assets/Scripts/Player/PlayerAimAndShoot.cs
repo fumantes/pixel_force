@@ -116,7 +116,7 @@ public class PlayerAimAndShoot : MonoBehaviour
 
             float forcaFinal = 5f + (2.5f * tempoPress);
             rbg.AddForce(direction.normalized * forcaFinal, ForceMode2D.Impulse);
-            rbg.AddTorque(-2f * lado, ForceMode2D.Impulse);
+            rbg.AddTorque(-2f * gun.transform.localScale.y, ForceMode2D.Impulse);
         }
     }
 

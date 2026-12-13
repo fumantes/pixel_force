@@ -100,9 +100,11 @@ public class Granadas : MonoBehaviour
                 alvoRb.AddForce(direcao* dano, ForceMode2D.Impulse);
             }
 
-            if (alvo.CompareTag("Player"))
+            IDamageable interface_dano =  alvo.GetComponent<IDamageable>();
+            if
+            if (interface_dano)
             {   
-                alvo.GetComponent<Player>()?.tomaDano(dano);
+                interface_dano.Damage(dano);
             }
         }
 

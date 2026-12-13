@@ -111,11 +111,13 @@ MonoBehaviour:
   bulletSpawnPoint: {fileID: 8980857929518622829}
   maxAmmo: 30
   magazineAmmo: 60
+  currentMagazineAmmo: 0
   fireRate: 0
   damage: 10
   reloadTime: 0
   bulletSpread: 0
   zoom: 1.5
+  currentAmmo: 0
   bullet: {fileID: 1125183799642265247, guid: 300f600efd91f274597a8a6a05bef4f2, type: 3}
 --- !u!58 &1947191260499968351
 CircleCollider2D:

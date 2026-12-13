@@ -47,13 +47,12 @@ GameObject:
   - component: {fileID: 7574545705452508502}
   - component: {fileID: 3602076344113906005}
   - component: {fileID: 5324986982354092433}
-  - component: {fileID: 3701230148622122132}
   - component: {fileID: 5894605116489798663}
   - component: {fileID: 7398983941940277676}
   - component: {fileID: 5630724239924071589}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -218,23 +217,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a1bee1ace67baa45850f5c47c4e9c3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-<<<<<<< HEAD
   sprite: {fileID: 0}
   jumpForce: 6
   walkSpeed: 3
   runSpeed: 6
-=======
-  jumpForce: 6
-  walkSpeed: 3
-  runSpeed: 6
   wallSlideSpeed: 2
->>>>>>> 7c5295628004f0243a8a44f904fcbb1bcdaeee53
   currentSpeed: 0
   isMoving: 0
   isRunning: 0
+  isFacingRight: 1
   isBoosted: 0
-<<<<<<< HEAD
-=======
 --- !u!114 &3602076344113906005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,7 +240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAimAndShoot
   gun: {fileID: 2122574188921383302}
->>>>>>> 7c5295628004f0243a8a44f904fcbb1bcdaeee53
+  granadaPrefab: {fileID: 3631726336205677685, guid: 70a1aa1fde1aabf7686e0dddaaa8ddd4, type: 3}
 --- !u!95 &5324986982354092433
 Animator:
   serializedVersion: 7
@@ -271,21 +263,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &3701230148622122132
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5591532180236248609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8476864efe2d9514bb780f27c21748db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAimAndShoot
-  gun: {fileID: 2122574188921383302}
-  granadaPrefab: {fileID: 3631726336205677685, guid: 70a1aa1fde1aabf7686e0dddaaa8ddd4, type: 3}
-  testeVal: 5
 --- !u!114 &5894605116489798663
 MonoBehaviour:
   m_ObjectHideFlags: 0

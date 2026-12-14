@@ -13,7 +13,6 @@ public class CollectibleObj : ScriptableObject
 
     // colisões
     public bool isTrigger;
-    // public Vector2 colliderSize = Vector2.one;
-    // public Vector2 colliderOffset = Vector2.zero;
-    
+
+    public CollectibleEffect effect_func;
 }

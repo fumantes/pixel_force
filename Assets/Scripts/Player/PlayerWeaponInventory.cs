@@ -68,9 +68,12 @@ public class PlayerWeaponInventory : MonoBehaviour
         if (slots[currentSlot] != null)
         {
             weapon.transform.SetParent(null);
-            if (weapon.TryGetComponent<Collider2D>(out Collider2D col))
+
+            weapon.transform.SetParent(null);
+            if (weapon.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb))
             {
-                col.enabled = true;
+                rb.simulated = true;
+
             }
 
             slots[currentSlot] = null;
@@ -102,12 +105,17 @@ public class PlayerWeaponInventory : MonoBehaviour
 
         slots[slotVazio] = weapon; // adiciona arma no slot
 
+        if (weapon.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb))
+        {
+            rb.simulated = false;   // sem gravidade, sem colisão sólida e sem o trigger da PickupArea
+        }
+
         weapon.transform.SetParent(weaponHolder, false); //o que eh esse false?
         weapon.transform.localPosition = Vector3.zero;
         weapon.transform.localRotation = Quaternion.identity;
         // weapon.transform.localScale = Vector3.one;
 
-        weapon.GetComponent<Collider2D>().enabled = false;
+        // weapon.GetComponent<Collider2D>().enabled = false;
 
         nearbyWeapon = null;
 

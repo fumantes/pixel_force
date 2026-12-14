@@ -108,7 +108,8 @@ public class PlayerAimAndShoot : MonoBehaviour
 
             player.qtdArremessaveis--;
 
-            float offsetX = (mv.sprite.bounds.extents.x + 0.1f) * gun.transform.localScale.y;
+            float lado = gun.transform.localScale.y;
+            float offsetX = (mv.sprite.bounds.extents.x + 0.1f) * lado;
             Vector2 spawn = (Vector2)transform.position + new Vector2(offsetX, 0.2f);
 
             Granadas granadaIns = Instantiate(granadaPrefab, spawn, Quaternion.identity);

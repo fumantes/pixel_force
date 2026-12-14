@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using Mirror;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
@@ -46,16 +47,9 @@ public class Player : MonoBehaviour, IDamageable
     }
     public void Damage(int dano)
     {
-        armadura -= dano;
-        if (armadura < 0)
-        {
-            vida += armadura;
-            armadura = 0;
-        }
-        if (vida < 1)
-        {
-            //death
-        }
+        if (NetworkClient.localPlayer == null) return;
+        Vida eu = NetworkClient.localPlayer.GetComponent<Vida>();
+        eu.CmdAcertei(GetComponent<Vida>(), dano);
     }
 
     public void curaVida(int cura)

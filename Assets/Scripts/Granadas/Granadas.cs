@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 
 [RequireComponent(typeof(SpriteRenderer))]
-[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(CircleCollider2D))]
 [RequireComponent(typeof(Rigidbody2D))]
 public class Granadas : MonoBehaviour
 {
@@ -14,20 +14,22 @@ public class Granadas : MonoBehaviour
     private Color flashColor = Color.red;
 
     private SpriteRenderer spriteRenderer;
-    private BoxCollider2D boxCollider;
+    private CircleCollider2D circleCollider;
     private Rigidbody2D rigidBody;
     private Animator animator;
 
     void Awake(){
         spriteRenderer = GetComponent<SpriteRenderer>();
-        boxCollider = GetComponent<BoxCollider2D>();
+     circleCollider = GetComponent<CircleCollider2D>();
         rigidBody = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
 
         if (spriteRenderer.sprite != null)
         {
-            boxCollider.size = spriteRenderer.sprite.bounds.size;
-            boxCollider.offset = spriteRenderer.sprite.bounds.center;
+           float raio = (spriteRenderer.sprite.bounds.max.x - spriteRenderer.sprite.bounds.min.x)/2;
+           float centroy =  spriteRenderer.sprite.bounds.max.x - spriteRenderer.sprite.bounds.max.y;
+            circleCollider.radius = raio;
+            circleCollider.offset = new Vector2(spriteRenderer.sprite.bounds.center.x,centroy);
         }
     }
 
@@ -100,9 +102,10 @@ public class Granadas : MonoBehaviour
                 alvoRb.AddForce(direcao* dano, ForceMode2D.Impulse);
             }
 
-            if (alvo.CompareTag("Player"))
+            IDamageable interface_dano =  alvo.GetComponent<IDamageable>();
+            if (interface_dano != null)
             {   
-                alvo.GetComponent<Player>()?.tomaDano(dano);
+                interface_dano.Damage(dano);
             }
         }
 

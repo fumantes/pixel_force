@@ -1,3 +1,4 @@
+using Mirror;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,7 +14,7 @@ public class BulletBehavior : MonoBehaviour
 
     private Rigidbody2D rb;
 
-    private float damage;
+    private int damage;
 
     public enum BulletType
     {
@@ -41,7 +42,7 @@ public class BulletBehavior : MonoBehaviour
         }
     }
 
-    public void InitializeBulletStats(float dmg)
+    public void InitializeBulletStats(int dmg)
     {
         if(bulletType == BulletType.Normal)
         {
@@ -60,7 +61,10 @@ public class BulletBehavior : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if((whatDestroysBullet.value & (1<< collision.gameObject.layer)) > 0)
+        NetworkIdentity quem = collision.GetComponent<NetworkIdentity>();
+        if (quem != null && quem.isLocalPlayer) return;
+        if (quem != null && quem.isLocalPlayer) return;
+        if ((whatDestroysBullet.value & (1<< collision.gameObject.layer)) > 0)
         {
             IDamageable iDamageable = collision.gameObject.GetComponent<IDamageable>();
             if(iDamageable != null)

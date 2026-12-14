@@ -50,7 +50,8 @@ public class Vida : NetworkBehaviour
         if (corpo != null) { corpo.linearVelocity = Vector2.zero; corpo.simulated = !agora; }
     }
 
-    // ----- teste: tecla K tira 25 de vida -----
+    // ----- teste:
+    // tecla K tira 25 de vida -----
     void Update()
     {
         if (isLocalPlayer && Keyboard.current.kKey.wasPressedThisFrame) CmdTesteDano();
@@ -64,5 +65,10 @@ public class Vida : NetworkBehaviour
     {
         float linha = 10 + 20 * (netId % 16);
         GUI.Label(new Rect(Screen.width - 260, linha, 250, 20), $"Jogador {netId}: vida {vida} | abates {abates}");
+    }
+    [Command]
+    public void CmdAcertei(Vida alvo, int dano)
+    {
+        if (alvo != null && dano > 0) alvo.ReceberDano(dano, this);
     }
 }

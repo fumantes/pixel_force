@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour, IDamageable
 {
-    [SerializeField] private float maxHealth = 5f;
-    public float currentHealth;
+    [SerializeField] private int maxHealth = 5;
+    public int currentHealth;
 
     public void Start(){
         currentHealth = maxHealth;
     }
 
-    public void Damage(float damageAmount)
+    public void Damage(int damageAmount)
     {
         currentHealth -= damageAmount;
         if(currentHealth <= 0)

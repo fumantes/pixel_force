@@ -25,7 +25,7 @@ public class Weapons : MonoBehaviour
 
     private BulletBehavior bulletInst;
     public BulletBehavior bullet;
-
+    private CameraShaking cameraShake;
 
     private bool isReloading;
     private float timeToShoot;
@@ -35,18 +35,19 @@ public class Weapons : MonoBehaviour
     {
         currentAmmo = maxAmmo;
         currentMagazineAmmo = magazineAmmo;
-        timeToShoot = 1/fireRate;
+        timeToShoot = 1 / fireRate;
         canShoot = true;
+        cameraShake = Camera.main.GetComponent<CameraShaking>();
     }
-    
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.tag == "Player")
-      {
-        PlayerWeaponInventory inventario = collision.GetComponent<PlayerWeaponInventory>();
-        if (inventario != null)
-            inventario.SetNearbyWeapon(this);
-      }
+        {
+            PlayerWeaponInventory inventario = collision.GetComponent<PlayerWeaponInventory>();
+            if (inventario != null)
+                inventario.SetNearbyWeapon(this);
+        }
     }
     private void OnTriggerExit2D(Collider2D collision)
     {
@@ -58,35 +59,45 @@ public class Weapons : MonoBehaviour
         }
     }
 
+
     public void Shoot()
     {
-        if(currentAmmo > 0 && !isReloading && canShoot)
+        if (currentAmmo > 0 && !isReloading && canShoot)
         {
-            bulletInst = Instantiate(bullet, bulletSpawnPoint.position, gun.transform.rotation);
+            float spreadAngle = UnityEngine.Random.Range(-bulletSpread, bulletSpread);
+            Quaternion desvio = Quaternion.Euler(0f, 0f, spreadAngle);
+            Quaternion bulletAngle = gun.transform.rotation * desvio;
+            bulletInst = Instantiate(bullet, bulletSpawnPoint.position, bulletAngle);
+
             bulletInst.InitializeBulletStats(damage);
+            if (cameraShake != null)
+            {
+                cameraShake.Shake();
+            }
+            CursorManager.Instance.SetActiveCursorType(CursorManager.CursorType.Shooting);
             HandleGunAmmo();
             StartCoroutine(ShootCooldown());
-        } 
+        }
     }
     public void Reload()
     {
-        int reloadNeeded = maxAmmo-currentAmmo;
-        if(!isReloading && currentMagazineAmmo > 0 && currentAmmo < maxAmmo)
+        int reloadNeeded = maxAmmo - currentAmmo;
+        if (!isReloading && currentMagazineAmmo > 0 && currentAmmo < maxAmmo)
         {
             StartCoroutine(ReloadingWait());
-            int reloadAmount = Mathf.Min(reloadNeeded,currentMagazineAmmo); 
-            currentAmmo += reloadAmount;            
+            int reloadAmount = Mathf.Min(reloadNeeded, currentMagazineAmmo);
+            currentAmmo += reloadAmount;
             currentMagazineAmmo -= reloadAmount;
-        }     
+        }
     }
 
     //search how to do that shi using deltatime
-    private IEnumerator ShootCooldown() 
+    private IEnumerator ShootCooldown()
     {
         canShoot = false;
         yield return new WaitForSeconds(timeToShoot);
         canShoot = true;
-}
+    }
     private IEnumerator ReloadingWait()
     {
         isReloading = true;
@@ -99,7 +110,8 @@ public class Weapons : MonoBehaviour
         currentAmmo -= 1;
     }
 
-    public void fillMagazineAmmo(){
+    public void fillMagazineAmmo()
+    {
         currentMagazineAmmo = magazineAmmo;
     }
 }

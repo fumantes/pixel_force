@@ -1,16 +1,15 @@
 using System.Collections;
 using UnityEngine;
 using Mirror;
-using UnityEngine.Assemblies;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : NetworkBehaviour
 {
-
     public SpriteRenderer sprite;
     private Vector2 moveInput;
     private Rigidbody2D body;
     private Animator animator;
+    private NetworkAnimator networkAnimator;
     private PlayerInput playerInput;
     private TouchingDirections touchingDirections;
     private CapsuleCollider2D collider;
@@ -21,7 +20,6 @@ public class PlayerMovement : NetworkBehaviour
     private Vector2 crouchingSize = new Vector2(0.7f, 0.1f);
     private Vector2 crouchingOffset = new Vector2(0f, -0.04f);
 
-    //intensidade dos movimentos
     [Header("move Stats")]
     [SerializeField] private float jumpForce = 6f;
     [SerializeField] private float walkSpeed = 3f;
@@ -34,18 +32,18 @@ public class PlayerMovement : NetworkBehaviour
     public bool isRunning = false;
     public bool isCrouching = false;
     public bool isFacingRight = true;
-    private bool isJumping = false;
     public bool isBoosted = false;
+
+    [SyncVar(hook = nameof(AoMudarDirecao))]
+    private bool facingLeft;
+
     private const int BOOST_TIME = 8;
 
-    void Start()
-    {
-        currentSpeed = walkSpeed;
-    }
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        networkAnimator = GetComponent<NetworkAnimator>();
         sprite = GetComponent<SpriteRenderer>();
         touchingDirections = GetComponent<TouchingDirections>();
         collider = GetComponent<CapsuleCollider2D>();
@@ -54,24 +52,56 @@ public class PlayerMovement : NetworkBehaviour
         standingSize = collider.size;
         standingOffset = collider.offset;
     }
+
+    void Start()
+    {
+        currentSpeed = walkSpeed;
+    }
+
     public override void OnStartLocalPlayer()
     {
         base.OnStartLocalPlayer();
         playerInput.enabled = true;
     }
+
+    public override void OnStartClient()
+    {
+        base.OnStartClient();
+
+        sprite.flipX = facingLeft;
+        isFacingRight = !facingLeft;
+
+        if (!isLocalPlayer)
+        {
+            playerInput.enabled = false;
+            body.bodyType = RigidbodyType2D.Kinematic;
+        }
+    }
+
     void Update()
+    {
+        if (!isLocalPlayer) return;
+
+        animator.SetFloat("yVelocity", body.linearVelocity.y);
+    }
+
+    void FixedUpdate()
     {
         if (!isLocalPlayer) return;
 
         float velocidadeY = body.linearVelocity.y;
 
-        if (touchingDirections.IsOnWall && !touchingDirections.IsGrounded && velocidadeY < -wallSlideSpeed)
+        if (touchingDirections.IsOnWall &&
+            !touchingDirections.IsGrounded &&
+            velocidadeY < -wallSlideSpeed)
         {
             velocidadeY = -wallSlideSpeed;
         }
-        body.linearVelocity = new Vector2(moveInput.x * currentSpeed, velocidadeY);
 
-        animator.SetFloat("yVelocity", body.linearVelocity.y);
+        body.linearVelocity = new Vector2(
+            moveInput.x * currentSpeed,
+            velocidadeY
+        );
     }
 
     void OnMove(InputValue value)
@@ -80,42 +110,61 @@ public class PlayerMovement : NetworkBehaviour
 
         moveInput = value.Get<Vector2>();
 
-        isMoving = moveInput != Vector2.zero;
+        isMoving = moveInput.x != 0;
 
         animator.SetBool("isMoving", isMoving);
 
-        //setFacingDirection(moveInput);
+        if (moveInput.x > 0)
+            setFacingDirection(false);
+        else if (moveInput.x < 0)
+            setFacingDirection(true);
     }
 
     void OnSprint(InputValue value)
     {
         if (!isLocalPlayer) return;
-        if (value.isPressed && !touchingDirections.IsOnWall && touchingDirections.IsGrounded && !isCrouching)
+
+        if (value.isPressed &&
+            !touchingDirections.IsOnWall &&
+            touchingDirections.IsGrounded &&
+            !isCrouching)
         {
             isRunning = true;
             currentSpeed = runSpeed;
         }
-        else if (!value.isPressed && !touchingDirections.IsOnWall && touchingDirections.IsGrounded && !isCrouching)
+        else if (!value.isPressed)
         {
             isRunning = false;
-            currentSpeed = walkSpeed;
+            currentSpeed = isCrouching ? crounchingSpeed : walkSpeed;
         }
+
         animator.SetBool("isRunning", isRunning);
     }
 
-    void OnJump(InputValue value) {
+    void OnJump(InputValue value)
+    {
         if (!isLocalPlayer) return;
-        if (value.isPressed && touchingDirections.IsGrounded && !isCrouching)
+
+        if (value.isPressed &&
+            touchingDirections.IsGrounded &&
+            !isCrouching)
         {
-            animator.SetTrigger("jump");
-            body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
+            networkAnimator.SetTrigger("jump");
+
+            body.linearVelocity = new Vector2(
+                body.linearVelocity.x,
+                jumpForce
+            );
         }
     }
 
     void OnCrouch(InputValue value)
     {
         if (!isLocalPlayer) return;
-        if (value.isPressed && touchingDirections.IsGrounded && !isRunning)
+
+        if (value.isPressed &&
+            touchingDirections.IsGrounded &&
+            !isRunning)
         {
             currentSpeed = crounchingSpeed;
             isCrouching = true;
@@ -123,49 +172,89 @@ public class PlayerMovement : NetworkBehaviour
             collider.size = crouchingSize;
             collider.offset = crouchingOffset;
         }
-        else if (!value.isPressed && touchingDirections.IsGrounded && !isRunning)
+        else if (!value.isPressed)
         {
-            currentSpeed = walkSpeed;
+            currentSpeed = isRunning ? runSpeed : walkSpeed;
             isCrouching = false;
 
-            collider.size = standingSize; 
+            collider.size = standingSize;
             collider.offset = standingOffset;
         }
+
         animator.SetBool("isCrouching", isCrouching);
     }
+
     public void setFacingDirection(bool facingLeft)
     {
         sprite.flipX = facingLeft;
+        isFacingRight = !facingLeft;
+
+        if (isLocalPlayer)
+            CmdMudarDirecao(facingLeft);
+    }
+
+    [Command]
+    void CmdMudarDirecao(bool direcao)
+    {
+        facingLeft = direcao;
+    }
+
+    void AoMudarDirecao(bool anterior, bool atual)
+    {
+        sprite.flipX = atual;
+        isFacingRight = !atual;
     }
 
     // Boost
-    private void GiveBoost(int effect){
-        walkSpeed = (walkSpeed*effect)/100;
-        runSpeed = (runSpeed*effect)/100;
-        jumpForce = (jumpForce*effect)/100;
-        if(isRunning) currentSpeed = runSpeed;
-        else currentSpeed = walkSpeed;
+
+    private void GiveBoost(int effect)
+    {
+        walkSpeed = (walkSpeed * effect) / 100f;
+        runSpeed = (runSpeed * effect) / 100f;
+        jumpForce = (jumpForce * effect) / 100f;
+
+        AtualizarVelocidade();
     }
 
-    private void RemoveBoost(int effect){
-        walkSpeed = (walkSpeed*100)/effect;
-        runSpeed = (runSpeed*100)/effect;
-        jumpForce = (jumpForce*100)/effect;
-        if(isRunning) currentSpeed = runSpeed;
-        else currentSpeed = walkSpeed;
+    private void RemoveBoost(int effect)
+    {
+        walkSpeed = (walkSpeed * 100f) / effect;
+        runSpeed = (runSpeed * 100f) / effect;
+        jumpForce = (jumpForce * 100f) / effect;
+
+        AtualizarVelocidade();
     }
 
-    private IEnumerator CountBoost(int effect){
+    private void AtualizarVelocidade()
+    {
+        if (isRunning)
+            currentSpeed = runSpeed;
+        else if (isCrouching)
+            currentSpeed = crounchingSpeed;
+        else
+            currentSpeed = walkSpeed;
+    }
+
+    private IEnumerator CountBoost(int effect)
+    {
+        if (isBoosted || effect <= 0)
+            yield break;
+
         isBoosted = true;
-        Debug.Log(isBoosted);
+
         GiveBoost(effect);
+
         yield return new WaitForSeconds(BOOST_TIME);
+
         RemoveBoost(effect);
+
         isBoosted = false;
-        Debug.Log(isBoosted);
     }
 
-    public void pickMoveBoost(int effect){
+    public void pickMoveBoost(int effect)
+    {
+        if (!isLocalPlayer) return;
+
         StartCoroutine(CountBoost(effect));
     }
 }

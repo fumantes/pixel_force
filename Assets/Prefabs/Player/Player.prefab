@@ -54,6 +54,8 @@ GameObject:
   - component: {fileID: 22214226806820727}
   - component: {fileID: -602939278301656060}
   - component: {fileID: -5868591282485702811}
+  - component: {fileID: 1857800140588588198}
+  - component: {fileID: 4086160535335202132}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -176,9 +178,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a91cffe756e67a8c8c85ab0dd85bf17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   vida: 0
   armadura: 0
+  abates: 0
   qtdArremessaveis: 0
+  morto: 0
 --- !u!114 &5314110266329306888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,6 +228,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a1bee1ace67baa45850f5c47c4e9c3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   sprite: {fileID: 0}
   jumpForce: 6
   walkSpeed: 3
@@ -421,7 +431,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5591532180236248609}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: baa23707e4072714380b98f35abb2674, type: 3}
   m_Name: 
@@ -452,3 +462,54 @@ MonoBehaviour:
   - {fileID: 7574545705452508502}
   - {fileID: 3602076344113906005}
   - {fileID: 5894605116489798663}
+--- !u!114 &1857800140588588198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5591532180236248609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f6f3bf89aa97405989c802ba270f815, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror.Components::Mirror.NetworkAnimator
+  syncDirection: 1
+  syncMode: 0
+  syncInterval: 0
+  clientAuthority: 0
+  animator: {fileID: 5324986982354092433}
+--- !u!114 &4086160535335202132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5591532180236248609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ec4f7556ca1e4b55a3381fc6a02b1bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror.Components::Mirror.NetworkRigidbodyReliable2D
+  syncDirection: 1
+  syncMode: 0
+  syncInterval: 0
+  target: {fileID: 3584464678514685524}
+  syncPosition: 1
+  syncRotation: 1
+  syncScale: 0
+  onlySyncOnChange: 1
+  compressRotation: 1
+  interpolatePosition: 1
+  interpolateRotation: 1
+  interpolateScale: 1
+  coordinateSpace: 0
+  timelineOffset: 1
+  showGizmos: 0
+  showOverlay: 0
+  overlayColor: {r: 0, g: 0, b: 0, a: 0.5}
+  onlySyncOnChangeCorrectionMultiplier: 2
+  useFixedUpdate: 0
+  rotationSensitivity: 0.01
+  positionPrecision: 0.01
+  scalePrecision: 0.01

@@ -61,11 +61,7 @@ public class Vida : NetworkBehaviour
     void CmdTesteDano() => ReceberDano(25, null);
 
     // ----- placar provisório na tela -----
-    void OnGUI()
-    {
-        float linha = 10 + 20 * (netId % 16);
-        GUI.Label(new Rect(Screen.width - 260, linha, 250, 20), $"Jogador {netId}: vida {vida} | abates {abates}");
-    }
+
     [Command]
     public void CmdAcertei(Vida alvo, int dano)
     {

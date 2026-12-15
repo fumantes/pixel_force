@@ -127,6 +127,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1526177169511211341, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: reloadTime
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1526177169511211341, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: bulletSpread
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2902983810782423979, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
       propertyPath: m_Name
       value: Fuzil (1)
@@ -2645,6 +2653,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1526177169511211341, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: reloadTime
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1526177169511211341, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: bulletSpread
+      value: 0.9
+      objectReference: {fileID: 0}
     - target: {fileID: 2902983810782423979, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
       propertyPath: m_Name
       value: Fuzil
@@ -2706,6 +2722,7 @@ GameObject:
   - component: {fileID: 1320309181}
   - component: {fileID: 1320309180}
   - component: {fileID: 1320309183}
+  - component: {fileID: 1320309184}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2831,6 +2848,18 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1320309184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1320309179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd52f64aff8815faab8154f237bcc200, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShaking
 --- !u!1 &1323809460
 GameObject:
   m_ObjectHideFlags: 0
@@ -3664,6 +3693,66 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1686866115
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1686866117}
+  - component: {fileID: 1686866116}
+  m_Layer: 0
+  m_Name: CursorManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1686866116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686866115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb19313927819d1ca6a4c7eb1e8afb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CursorManager
+  cursorAnimationList:
+  - cursorType: 0
+    textureArray:
+    - {fileID: 2800000, guid: 6998c1e69b0e5464395c7ffc4ab647b9, type: 3}
+    frameRate: 0.1
+    offset: {x: 8, y: 8}
+  - cursorType: 1
+    textureArray:
+    - {fileID: 2800000, guid: e2f8c70539fa6631eae3db551bb9ad0a, type: 3}
+    frameRate: 0.06
+    offset: {x: 8, y: 8}
+  - cursorType: 2
+    textureArray:
+    - {fileID: 2800000, guid: 5611ea111cb77887f96f929055598313, type: 3}
+    frameRate: 0.15
+    offset: {x: 8, y: 8}
+--- !u!4 &1686866117
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686866115}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1711332280
 GameObject:
   m_ObjectHideFlags: 0
@@ -4773,3 +4862,4 @@ SceneRoots:
   - {fileID: 407173457}
   - {fileID: 1273289757}
   - {fileID: 7896419}
+  - {fileID: 1686866117}

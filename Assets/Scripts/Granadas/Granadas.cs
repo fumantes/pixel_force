@@ -20,7 +20,7 @@ public class Granadas : MonoBehaviour
 
     void Awake(){
         spriteRenderer = GetComponent<SpriteRenderer>();
-     circleCollider = GetComponent<CircleCollider2D>();
+        circleCollider = GetComponent<CircleCollider2D>();
         rigidBody = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
 

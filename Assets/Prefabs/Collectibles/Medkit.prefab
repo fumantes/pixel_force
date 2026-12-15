@@ -48,13 +48,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5739125353849544327, guid: 8dc7f29ba2cca9102ab5ecc6c6cd2db5, type: 3}
+      propertyPath: _assetId
+      value: 2937293254
+      objectReference: {fileID: 0}
     - target: {fileID: 6738383153382529600, guid: 8dc7f29ba2cca9102ab5ecc6c6cd2db5, type: 3}
       propertyPath: collectibleConfig
       value: 
       objectReference: {fileID: 11400000, guid: 79aebc2df5d7233528b53b2dbd9bf37d, type: 2}
     - target: {fileID: 7468552594000614823, guid: 8dc7f29ba2cca9102ab5ecc6c6cd2db5, type: 3}
       propertyPath: m_Name
-      value: Collectible Variant
+      value: Medkit
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

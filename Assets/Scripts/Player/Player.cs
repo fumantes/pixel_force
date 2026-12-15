@@ -1,79 +1,159 @@
 using UnityEngine;
-using UnityEngine.Audio;
-using Mirror;
-using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
+ using UnityEngine.Audio;
+ using System.Collections;
+ using Mirror;
+ using UnityEngine.InputSystem;
+ using UnityEngine.Rendering;
 
 // colocar parametros de velocidade dentro de moviment?
 
 [RequireComponent(typeof(SpriteRenderer))]
-public class Player : MonoBehaviour, IDamageable
-{
-    public int vida, armadura, qtdArremessaveis;
-    private bool adrenalina, noChao, agachado, moving;
-    private float speed;
-    private Sprite sprite;
+ public class Player : NetworkBehaviour, IDamageable
+ {
+ [SyncVar] public int vida;
+ [SyncVar] public int armadura;
+ [SyncVar] public int abates;
+ [SyncVar] public int qtdArremessaveis;
+ [SyncVar(hook = nameof(AoMudarMorto))] public bool morto;
+ bool invulneravel;
+ private bool adrenalina, noChao, agachado, moving;
+ private float speed;
+ private Sprite sprite;
 
-    public const int ARMMAX = 50;
-    public const int VIDAMAX = 100;
+ public const int ARMMAX = 50;
+ public const int VIDAMAX = 100;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+ // Start is called once before the first execution of Update after the MonoBehaviour is created
+ void Start()
+ {
+ gameObject.tag = "Player";
+ }
+ // Iniciando as variaveis com o servidor
+ public override void OnStartServer()
+ {
+ base.OnStartServer();
+ vida = 100;
+ armadura = 0;
+ qtdArremessaveis = 2;
+ }
+
+ // Update is called once per frame
+ void Update()
+ {
+ }
+
+ public int getVida()
+ {
+ return vida;
+ }
+
+ public int getArmadura()
+ {
+ return armadura;
+ }
+
+ public void colectGranada(int num)
+ {
+ CmdGranada(num);
+ }
+
+ [Command]
+ void CmdGranada(int num)
+ {
+ qtdArremessaveis += num;
+ }
+
+ [TargetRpc]
+ void TargetIrPara(Vector3 destino)
+ {
+ GetComponent<NetworkTransformBase>().CmdTeleport(destino);
+ }
+
+ [Server]
+ IEnumerator Renascer()
+ {
+ yield return new WaitForSeconds(3);
+ Transform ponto = NetworkManager.singleton.GetStartPosition();
+ TargetIrPara(ponto != null ? ponto.position : Vector3.zero);
+ yield return new WaitForSeconds(0.2f);
+ vida = 100;
+ invulneravel = true;
+ morto = false;
+ yield return new WaitForSeconds(2);
+ invulneravel = false;
+ }
+
+ public void Damage(int dano)
+ {
+ if (NetworkClient.localPlayer == null) return;
+ Player eu = NetworkClient.localPlayer.GetComponent<Player>();
+ eu.CmdDano(this, dano);
+ }
+
+ [Command]
+ void CmdDano(Player alvo, int dano)
+ {
+ if (alvo!= null && dano > 0)
+ alvo.ReceberDano(dano,this);
+ }
+
+ [Server]
+ public void ReceberDano(int quantidade, Player atirador)
+ {
+    if (morto || invulneravel) return;
+
+    armadura = armadura - quantidade;
+    if(armadura >= 0) return;
+
+    vida = Mathf.Max(vida + armadura, 0);
+    armadura = 0;
+    if (vida > 0) return;
+
+    morto = true;
+    if (atirador != null && atirador != this) atirador.abates++;
+    StartCoroutine(Renascer());
+ }
+
+ public void curaVida(int cura)
+ {
+ CmdRecuperarVida(cura); 
+ }
+
+ void OnGUI()
     {
-        gameObject.tag = "Player";
-        // vida = 10;
-        // armadura = 5;
-        qtdArremessaveis = 2;
+        float linha = 10 + 20 * (netId % 16);
+        GUI.Label(new Rect(Screen.width - 260, linha, 250, 20), $"Jogador {netId}: vida {vida} | abates {abates}");
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-    }
+ [Command]
+ void CmdRecuperarVida(int cura)
+ {
+ vida += cura;
+ if (vida > VIDAMAX)
+ {
+ vida = VIDAMAX;
+ }
+ }
 
-    public int getVida()
-    {
-        return vida;
-    }
+ void AoMudarMorto(bool antes, bool agora)
+ {
+ foreach (var desenho in GetComponentsInChildren<SpriteRenderer>()) desenho.enabled = !agora;
+ foreach (var colisor in GetComponentsInChildren<Collider2D>()) colisor.enabled = !agora;
+ var corpo = GetComponent<Rigidbody2D>();
+ if (corpo != null) { corpo.linearVelocity = Vector2.zero; corpo.simulated = !agora; }
+ }
+ public void setArmadura(int colete)
+ {
+ CmdAddArmadura(colete);
+ }
 
-    public int getArmadura()
-    {
-        return armadura;
-    }
+ [Command]
+ void CmdAddArmadura(int colete)
+ {
+ armadura += colete;
+ if (armadura > ARMMAX)
+ armadura = ARMMAX;
 
-    public void colectGranada(int num)
-    {
-        qtdArremessaveis += num;
-    }
-    public void Damage(int dano)
-    {
-        if (NetworkClient.localPlayer == null) return;
-        Vida eu = NetworkClient.localPlayer.GetComponent<Vida>();
-        eu.CmdAcertei(GetComponent<Vida>(), dano);
-    }
-
-    public void curaVida(int cura)
-    {
-
-        vida += cura;
-        if (vida > VIDAMAX)
-        {
-            vida = VIDAMAX;
-        }
-    }
-
-    public void setArmadura(int colete)
-    {
-        armadura += colete;
-        if (armadura > ARMMAX)
-            armadura = ARMMAX;
-
-    }
-
-    public void pickupWepon() { }
-    public void pickupBoost(string id)
-    {
-
-    }
+ }
 
 }

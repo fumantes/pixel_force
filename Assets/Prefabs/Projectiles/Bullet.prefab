@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1125183799642265247}
   - component: {fileID: 1169921233441331172}
   - component: {fileID: 4063295370708806776}
+  - component: {fileID: 4944423344497101212}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -179,3 +180,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 0.5}
   m_Direction: 1
+--- !u!114 &4944423344497101212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8251505781270724568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 0
+  _assetId: 1510300099
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0

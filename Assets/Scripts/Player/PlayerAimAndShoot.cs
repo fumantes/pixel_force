@@ -137,7 +137,7 @@ public class PlayerAimAndShoot : NetworkBehaviour
         if (weapon.WeaponOnHand == null) return;
         direction = dir.normalized; // o servidor usa a mira enviada pelo cliente
         gun.transform.right = direction;
-        weapon.WeaponOnHand.Shoot();
+        weapon.WeaponOnHand.Shoot(player);
     }
 
     [Command]

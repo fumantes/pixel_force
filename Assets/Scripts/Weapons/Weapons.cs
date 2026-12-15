@@ -60,7 +60,8 @@ public class Weapons : NetworkBehaviour
     }
 
 
-    public void Shoot()
+    // roda no servidor (chamado pelo CmdShoot do jogador que atirou)
+    public void Shoot(Player atirador)
     {
         if (currentAmmo > 0 && !isReloading && canShoot)
         {
@@ -69,7 +70,7 @@ public class Weapons : NetworkBehaviour
             Quaternion bulletAngle = gun.transform.rotation * desvio;
             bulletInst = Instantiate(bullet, bulletSpawnPoint.position, bulletAngle);
 
-            bulletInst.InitializeBulletStats(damage);
+            bulletInst.InitializeBulletStats(damage, atirador);
             if (cameraShake != null)
             {
                 cameraShake.Shake();

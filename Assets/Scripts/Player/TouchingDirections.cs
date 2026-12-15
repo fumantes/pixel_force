@@ -1,7 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Mirror;
 
-public class TouchingDirections : MonoBehaviour
+public class TouchingDirections : NetworkBehaviour
 {
     public ContactFilter2D groundFilter, wallFilter;
     CapsuleCollider2D touchingCol;
@@ -50,6 +51,8 @@ public class TouchingDirections : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!isLocalPlayer) return;
+
         IsGrounded = touchingCol.Cast(Vector2.down, groundFilter, groundHits, groundDistance) > 0;
 
         bool hitLeft = touchingCol.Cast(Vector2.left, wallFilter, leftWallHits, wallDistance) > 0;

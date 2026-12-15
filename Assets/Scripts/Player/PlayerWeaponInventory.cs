@@ -2,8 +2,9 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using Mirror;
 
-public class PlayerWeaponInventory : MonoBehaviour
+public class PlayerWeaponInventory : NetworkBehaviour
 {
     //cada arma vai ter um weapon holder
     [SerializeField] private Transform weaponHolder;
@@ -22,11 +23,13 @@ public class PlayerWeaponInventory : MonoBehaviour
 
     public void SetNearbyWeapon(Weapons weapon)
     {
+        if (!isLocalPlayer) return;
         nearbyWeapon = weapon;
     }
 
     public void ClearNearbyWeapon(Weapons weapon)
     {
+        if (!isLocalPlayer) return;
         if (nearbyWeapon == weapon)
         {
             nearbyWeapon = null;
@@ -35,22 +38,23 @@ public class PlayerWeaponInventory : MonoBehaviour
 
     void Update()
     {
+        if (!isLocalPlayer) return;
         HandleInput();
     }
 
     private void HandleInput()
     {
-        if (Keyboard.current.eKey.isPressed)
+        if (Keyboard.current.eKey.wasPressedThisFrame)
         {
             if (nearbyWeapon == null)
             {
                 return;
             }
-            PickUp(nearbyWeapon);
+            PedirPickUp(nearbyWeapon);
         }
-        if (Keyboard.current.tKey.isPressed)
+        if (Keyboard.current.tKey.wasPressedThisFrame)
         {
-            DropItem(slots[currentSlot]);
+            PedirDrop();
         }
 
     }
@@ -60,8 +64,73 @@ public class PlayerWeaponInventory : MonoBehaviour
         //ajeitar isso aqui que a variavel ta sendo atribuida duas vezes
         currentSlot++;
         currentSlot = currentSlot % slots.Length;
-        SelectSlot(currentSlot);
+        PedirSelectSlot(currentSlot);
     }
+
+    // ---------- rede: o jogador pede, o servidor valida, todos aplicam ----------
+
+    private void PedirPickUp(Weapons weapon)
+    {
+        NetworkIdentity id = weapon.GetComponent<NetworkIdentity>();
+        if (id == null) return;
+        CmdPickUp(id);
+    }
+
+    private void PedirDrop()
+    {
+        CmdDrop();
+    }
+
+    private void PedirSelectSlot(int index)
+    {
+        CmdSelectSlot(index);
+    }
+
+    [Command]
+    private void CmdPickUp(NetworkIdentity armaId)
+    {
+        if (armaId == null) return;
+        Weapons weapon = armaId.GetComponent<Weapons>();
+        if (weapon == null) return;
+        if (weapon.transform.parent != null) return; // já está na mão de alguém
+
+        RpcPickUp(armaId);
+    }
+
+    [Command]
+    private void CmdDrop()
+    {
+        if (slots[currentSlot] == null) return;
+        RpcDrop();
+    }
+
+    [Command]
+    private void CmdSelectSlot(int index)
+    {
+        if (index < 0 || index >= slots.Length) return;
+        RpcSelectSlot(index);
+    }
+
+    [ClientRpc]
+    private void RpcPickUp(NetworkIdentity armaId)
+    {
+        if (armaId == null) return;
+        PickUp(armaId.GetComponent<Weapons>());
+    }
+
+    [ClientRpc]
+    private void RpcDrop()
+    {
+        DropItem(slots[currentSlot]);
+    }
+
+    [ClientRpc]
+    private void RpcSelectSlot(int index)
+    {
+        SelectSlot(index);
+    }
+
+    // ---------- corpo original (roda em todas as janelas via Rpc) ----------
 
     private void DropItem(Weapons weapon)
     {
@@ -136,7 +205,8 @@ public class PlayerWeaponInventory : MonoBehaviour
         currentSlot = index;
     }
 
-    public void pickAmmo(){
+    public void pickAmmo()
+    {
         Weapons atWeapon = slots[currentSlot];
         atWeapon.fillMagazineAmmo();
     }

@@ -4,13 +4,14 @@ using UnityEngine;
  using Mirror;
  using UnityEngine.InputSystem;
  using UnityEngine.Rendering;
-
 // colocar parametros de velocidade dentro de moviment?
 
 [RequireComponent(typeof(SpriteRenderer))]
  public class Player : NetworkBehaviour, IDamageable
  {
- [SyncVar] public int vida;
+    private CameraFollow cameraFollow;
+
+    [SyncVar] public int vida;
  [SyncVar] public int armadura;
  [SyncVar] public int abates;
  [SyncVar] public int qtdArremessaveis;
@@ -27,9 +28,19 @@ using UnityEngine;
  void Start()
  {
  gameObject.tag = "Player";
- }
- // Iniciando as variaveis com o servidor
- public override void OnStartServer()
+    }
+
+    public override void OnStartLocalPlayer()
+    {
+        base.OnStartLocalPlayer();
+        cameraFollow = Camera.main.GetComponent<CameraFollow>();
+        if (cameraFollow != null)
+        {
+            cameraFollow.setPlayerFollow(transform, true);
+        }
+    }
+    // Iniciando as variaveis com o servidor
+    public override void OnStartServer()
  {
  base.OnStartServer();
  vida = 100;
@@ -75,7 +86,8 @@ using UnityEngine;
  yield return new WaitForSeconds(3);
  Transform ponto = NetworkManager.singleton.GetStartPosition();
  TargetIrPara(ponto != null ? ponto.position : Vector3.zero);
- yield return new WaitForSeconds(0.2f);
+        cameraFollow.setPlayerFollow(ponto, true);
+        yield return new WaitForSeconds(0.2f);
  vida = 100;
  invulneravel = true;
  morto = false;
@@ -108,8 +120,8 @@ using UnityEngine;
     vida = Mathf.Max(vida + armadura, 0);
     armadura = 0;
     if (vida > 0) return;
-
-    morto = true;
+        cameraFollow.setPlayerFollow(null, false);
+        morto = true;
     if (atirador != null && atirador != this) atirador.abates++;
     StartCoroutine(Renascer());
  }
@@ -141,7 +153,12 @@ using UnityEngine;
  foreach (var colisor in GetComponentsInChildren<Collider2D>()) colisor.enabled = !agora;
  var corpo = GetComponent<Rigidbody2D>();
  if (corpo != null) { corpo.linearVelocity = Vector2.zero; corpo.simulated = !agora; }
- }
+
+        if (isLocalPlayer && cameraFollow != null)
+        {
+            cameraFollow.setPlayerFollow(agora ? null : transform, !agora);
+        }
+    }
  public void setArmadura(int colete)
  {
  CmdAddArmadura(colete);

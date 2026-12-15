@@ -193,7 +193,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5591532180236248609}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
@@ -255,6 +255,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8476864efe2d9514bb780f27c21748db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAimAndShoot
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
   gun: {fileID: 2122574188921383302}
   granadaPrefab: {fileID: 3631726336205677685, guid: 70a1aa1fde1aabf7686e0dddaaa8ddd4, type: 3}
 --- !u!95 &5324986982354092433

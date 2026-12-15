@@ -2,8 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Mirror;
 
-public class PlayerAimAndShoot : MonoBehaviour
+public class PlayerAimAndShoot : NetworkBehaviour
 {
     private PlayerWeaponInventory weapon;
     [SerializeField] private GameObject gun; //sprite
@@ -111,14 +112,22 @@ public class PlayerAimAndShoot : MonoBehaviour
             float lado = gun.transform.localScale.y;
             float offsetX = (mv.sprite.bounds.extents.x + 0.1f) * lado;
             Vector2 spawn = (Vector2)transform.position + new Vector2(offsetX, 0.2f);
+            Vector2 forcaFinal = (5f + (2.5f * tempoPress))*direction.normalized;
+            float torque = -1f * gun.transform.localScale.y;
 
-            Granadas granadaIns = Instantiate(granadaPrefab, spawn, Quaternion.identity);
-            Rigidbody2D rbg = granadaIns.GetComponent<Rigidbody2D>();
+            CmdLancGran(spawn, forcaFinal, torque);
 
-            float forcaFinal = 5f + (2.5f * tempoPress);
-            rbg.AddForce(direction.normalized * forcaFinal, ForceMode2D.Impulse);
-            rbg.AddTorque(-1f * gun.transform.localScale.y, ForceMode2D.Impulse);
         }
     }
 
+    [Command]
+    private void CmdLancGran(Vector2 spawn, Vector2 forcaFinal, float torque){
+
+        Granadas granadaIns = Instantiate(granadaPrefab, spawn, Quaternion.identity);
+        Rigidbody2D rbg = granadaIns.GetComponent<Rigidbody2D>();
+
+        rbg.AddForce(forcaFinal, ForceMode2D.Impulse);
+        rbg.AddTorque(torque, ForceMode2D.Impulse);
+        NetworkServer.Spawn(granadaIns.gameObject);
+    }
 }

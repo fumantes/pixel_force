@@ -1,14 +1,15 @@
 using UnityEngine;
 using System.Collections;
+using Mirror;
 
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(CircleCollider2D))]
 [RequireComponent(typeof(Rigidbody2D))]
-public class Granadas : MonoBehaviour
+public class Granadas : NetworkBehaviour
 {
     private float tempoExplodir = 5f;   
     private const float raio = 5f;
-    private const float danoBase = 100;
+    private const float danoBase = 50;
 
     public Color originalColor;
     private Color flashColor = Color.red;
@@ -17,12 +18,12 @@ public class Granadas : MonoBehaviour
     private CircleCollider2D circleCollider;
     private Rigidbody2D rigidBody;
     private Animator animator;
+    private NetworkAnimator m_animator;
 
     void Awake(){
         spriteRenderer = GetComponent<SpriteRenderer>();
         circleCollider = GetComponent<CircleCollider2D>();
         rigidBody = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
 
         if (spriteRenderer.sprite != null)
         {
@@ -34,8 +35,10 @@ public class Granadas : MonoBehaviour
     }
 
     void Start(){
+        animator = GetComponent<Animator>();
+        m_animator = GetComponent<NetworkAnimator>();
         originalColor = spriteRenderer.material.color;
-        StartCoroutine(ContagemRegressiva());
+        if(isServer)StartCoroutine(ContagemRegressiva());
         StartCoroutine(Piscar());
     }
 
@@ -70,9 +73,11 @@ public class Granadas : MonoBehaviour
         Explodir();
     }
 
-    void Explodir(){
+    private void Explodir(){
 
-        animator.SetTrigger("Explodir");
+        if(!isServer)return;
+
+        m_animator.SetTrigger("Explodir");
         float diametro = 2f*raio;
 
         Collider2D[] atingidos = Physics2D.OverlapCircleAll(transform.position, raio);
@@ -109,7 +114,13 @@ public class Granadas : MonoBehaviour
             }
         }
 
-        Destroy(gameObject, 0.25f);
+        StartCoroutine(DestruirGranada());
+        
+    }
+
+    private IEnumerator DestruirGranada(){
+        yield return new WaitForSeconds(0.25f);
+        NetworkServer.Destroy(gameObject);
     }
 }
 

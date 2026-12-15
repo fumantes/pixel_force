@@ -12,6 +12,22 @@ PrefabInstance:
       propertyPath: _assetId
       value: 4143375530
       objectReference: {fileID: 0}
+    - target: {fileID: 893125076142913237, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 893125076142913237, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 893125076142913237, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 893125076142913237, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 1526177169511211341, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
       propertyPath: fireRate
       value: 90
@@ -95,6 +111,10 @@ PrefabInstance:
     - target: {fileID: 5181778091266301149, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137063439480184793, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: _assetId
+      value: 4143375530
       objectReference: {fileID: 0}
     - target: {fileID: 8980857929518622829, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
       propertyPath: m_LocalPosition.x

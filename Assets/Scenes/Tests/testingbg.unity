@@ -179,6 +179,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6137063439480184793, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: sceneId
+      value: 3502533939
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1003,7 +1007,18 @@ MonoBehaviour:
   playerPrefab: {fileID: 5591532180236248609, guid: f20c48c85005655438b4c9f76c54757d, type: 3}
   autoCreatePlayer: 1
   playerSpawnMethod: 0
-  spawnPrefabs: []
+  spawnPrefabs:
+  - {fileID: 7042408486696103295, guid: 489fc2503e850f121899094580e82d4c, type: 3}
+  - {fileID: 8251505781270724568, guid: 300f600efd91f274597a8a6a05bef4f2, type: 3}
+  - {fileID: 7468552594000614823, guid: 8dc7f29ba2cca9102ab5ecc6c6cd2db5, type: 3}
+  - {fileID: 2902983810782423979, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+  - {fileID: 6762746320719457321, guid: 4749b04dc8e72dc5197d686b58a96cec, type: 3}
+  - {fileID: 6467599396166956167, guid: 70a1aa1fde1aabf7686e0dddaaa8ddd4, type: 3}
+  - {fileID: 7126212376694262870, guid: 3f8cabada1bf4d4cdaa0de530e230d8e, type: 3}
+  - {fileID: 6767373911479227811, guid: f8444ae08d8bae4b7ab00c83a74de273, type: 3}
+  - {fileID: 5591532180236248609, guid: f20c48c85005655438b4c9f76c54757d, type: 3}
+  - {fileID: 8328062793489412649, guid: 8a0e12f6a914e85d388fe5521899be06, type: 3}
+  - {fileID: 1640598609567339381, guid: 3b0d38adbc168bf1f98c22dbe8ec289d, type: 3}
   exceptionsDisconnect: 1
   snapshotSettings:
     bufferTimeMultiplier: 2
@@ -2704,6 +2719,10 @@ PrefabInstance:
     - target: {fileID: 4932123152344973581, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6137063439480184793, guid: 1c1f0978d6728bfe8b103a85dbcff0b3, type: 3}
+      propertyPath: sceneId
+      value: 887177215
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

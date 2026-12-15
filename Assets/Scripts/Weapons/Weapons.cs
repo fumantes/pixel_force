@@ -6,7 +6,7 @@ using Mirror;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
-public class Weapons : MonoBehaviour
+public class Weapons : NetworkBehaviour
 {
     [Header("Prefab Presets")]
     [SerializeField] private GameObject gun;
@@ -75,6 +75,7 @@ public class Weapons : MonoBehaviour
                 cameraShake.Shake();
             }
             CursorManager.Instance.SetActiveCursorType(CursorManager.CursorType.Shooting);
+            NetworkServer.Spawn(bulletInst.gameObject);
             HandleGunAmmo();
             StartCoroutine(ShootCooldown());
         }

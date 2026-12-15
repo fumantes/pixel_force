@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BulletBehavior : MonoBehaviour
+public class BulletBehavior : NetworkBehaviour
 {
     [Header("Genral bullet stats")]
     [SerializeField] private float normalBulletSpeed = 15f;
@@ -72,7 +72,7 @@ public class BulletBehavior : MonoBehaviour
                 CursorManager.Instance.SetActiveCursorType(CursorManager.CursorType.Hit);
             }
 
-            Destroy(gameObject);
+            NetworkServer.Destroy(gameObject);
         }
     }
 
@@ -88,7 +88,7 @@ public class BulletBehavior : MonoBehaviour
 
     private void SetDestroyTime()
     {
-        Destroy(gameObject, destroyTime);
+        NetworkServer.Destroy(gameObject);
     }
 
     private void SetRBStats()

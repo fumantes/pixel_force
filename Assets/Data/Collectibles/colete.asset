@@ -18,5 +18,4 @@ MonoBehaviour:
   effect: 50
   itemTag: Collectible
   isTrigger: 1
-  colliderSize: {x: 0.1982942, y: 0.2239351}
-  colliderOffset: {x: 0, y: 0}
+  effect_func: {fileID: 11400000, guid: 53699586467742ddd89e6cbb16a2145e, type: 2}

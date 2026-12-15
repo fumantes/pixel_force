@@ -66,6 +66,8 @@ public class Weapons : MonoBehaviour
             bulletInst.InitializeBulletStats(damage);
             HandleGunAmmo();
             StartCoroutine(ShootCooldown());
+
+            NetworkServer.Spawn(bulletInst.gameObject);
         } 
     }
     public void Reload()

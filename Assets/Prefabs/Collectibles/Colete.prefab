@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7082768785418468076}
   - component: {fileID: 3430477384205721071}
   - component: {fileID: 6738383153382529600}
+  - component: {fileID: 5739125353849544327}
   m_Layer: 0
   m_Name: Colete
   m_TagString: Untagged
@@ -153,3 +154,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectible
   collectibleConfig: {fileID: 11400000, guid: d20f2159642438274b1d6e61fdd4f295, type: 2}
+--- !u!114 &5739125353849544327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7468552594000614823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 0
+  _assetId: 1461070011
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0

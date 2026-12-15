@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5181778091266301149}
   - component: {fileID: 1526177169511211341}
   - component: {fileID: 1947191260499968351}
+  - component: {fileID: -7367403381270903051}
   m_Layer: 0
   m_Name: Fuzil
   m_TagString: Untagged
@@ -155,6 +156,23 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.075
+--- !u!114 &-7367403381270903051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2902983810782423979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 0
+  _assetId: 2703949914
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
 --- !u!1 &4437781518065645745
 GameObject:
   m_ObjectHideFlags: 0

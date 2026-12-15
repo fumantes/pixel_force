@@ -18,3 +18,4 @@ MonoBehaviour:
   effect: 150
   itemTag: Collectible
   isTrigger: 1
+  effect_func: {fileID: 11400000, guid: 561c4008882c1cc54a968514657ec00f, type: 2}

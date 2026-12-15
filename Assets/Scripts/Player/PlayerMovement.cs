@@ -1,14 +1,17 @@
 using System.Collections;
 using UnityEngine;
+using Mirror;
 using UnityEngine.Assemblies;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : NetworkBehaviour
 {
+
     public SpriteRenderer sprite;
     private Vector2 moveInput;
     private Rigidbody2D body;
     private Animator animator;
+    private PlayerInput playerInput;
     private TouchingDirections touchingDirections;
     private CapsuleCollider2D collider;
 
@@ -46,12 +49,20 @@ public class PlayerMovement : MonoBehaviour
         sprite = GetComponent<SpriteRenderer>();
         touchingDirections = GetComponent<TouchingDirections>();
         collider = GetComponent<CapsuleCollider2D>();
+        playerInput = GetComponent<PlayerInput>();
 
         standingSize = collider.size;
         standingOffset = collider.offset;
     }
+    public override void OnStartLocalPlayer()
+    {
+        base.OnStartLocalPlayer();
+        playerInput.enabled = true;
+    }
     void Update()
     {
+        if (!isLocalPlayer) return;
+
         float velocidadeY = body.linearVelocity.y;
 
         if (touchingDirections.IsOnWall && !touchingDirections.IsGrounded && velocidadeY < -wallSlideSpeed)
@@ -65,6 +76,8 @@ public class PlayerMovement : MonoBehaviour
 
     void OnMove(InputValue value)
     {
+        if (!isLocalPlayer) return;
+
         moveInput = value.Get<Vector2>();
 
         isMoving = moveInput != Vector2.zero;
@@ -76,6 +89,7 @@ public class PlayerMovement : MonoBehaviour
 
     void OnSprint(InputValue value)
     {
+        if (!isLocalPlayer) return;
         if (value.isPressed && !touchingDirections.IsOnWall && touchingDirections.IsGrounded && !isCrouching)
         {
             isRunning = true;
@@ -89,7 +103,8 @@ public class PlayerMovement : MonoBehaviour
         animator.SetBool("isRunning", isRunning);
     }
 
-    void OnJump(InputValue value) { 
+    void OnJump(InputValue value) {
+        if (!isLocalPlayer) return;
         if (value.isPressed && touchingDirections.IsGrounded && !isCrouching)
         {
             animator.SetTrigger("jump");
@@ -99,6 +114,7 @@ public class PlayerMovement : MonoBehaviour
 
     void OnCrouch(InputValue value)
     {
+        if (!isLocalPlayer) return;
         if (value.isPressed && touchingDirections.IsGrounded && !isRunning)
         {
             currentSpeed = crounchingSpeed;

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class BulletBehavior : MonoBehaviour
-{   
+{
     [Header("Genral bullet stats")]
     [SerializeField] private float normalBulletSpeed = 15f;
     [SerializeField] private float destroyTime = 3f;
@@ -13,7 +13,6 @@ public class BulletBehavior : MonoBehaviour
     [SerializeField] private float physicsBulletGravity = 3f;
 
     private Rigidbody2D rb;
-
     private int damage;
 
     public enum BulletType
@@ -36,7 +35,7 @@ public class BulletBehavior : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if(bulletType == BulletType.Physics)
+        if (bulletType == BulletType.Physics)
         {
             transform.right = rb.linearVelocity;
         }
@@ -44,12 +43,12 @@ public class BulletBehavior : MonoBehaviour
 
     public void InitializeBulletStats(int dmg)
     {
-        if(bulletType == BulletType.Normal)
+        if (bulletType == BulletType.Normal)
         {
             SetStraightVelocity();
             //damage = normalBulletDamage;
         }
-        else if(bulletType == BulletType.Physics)
+        else if (bulletType == BulletType.Physics)
         {
             SetPhysicsVelocity();
             //damage = physicsBulletDamage;
@@ -64,12 +63,13 @@ public class BulletBehavior : MonoBehaviour
         NetworkIdentity quem = collision.GetComponent<NetworkIdentity>();
         if (quem != null && quem.isLocalPlayer) return;
         if (quem != null && quem.isLocalPlayer) return;
-        if ((whatDestroysBullet.value & (1<< collision.gameObject.layer)) > 0)
+        if ((whatDestroysBullet.value & (1 << collision.gameObject.layer)) > 0)
         {
             IDamageable iDamageable = collision.gameObject.GetComponent<IDamageable>();
-            if(iDamageable != null)
+            if (iDamageable != null)
             {
                 iDamageable.Damage(damage);
+                CursorManager.Instance.SetActiveCursorType(CursorManager.CursorType.Hit);
             }
 
             Destroy(gameObject);
@@ -93,11 +93,11 @@ public class BulletBehavior : MonoBehaviour
 
     private void SetRBStats()
     {
-        if(bulletType == BulletType.Normal)
+        if (bulletType == BulletType.Normal)
         {
             rb.gravityScale = 0f;
         }
-        else if(bulletType == BulletType.Physics)
+        else if (bulletType == BulletType.Physics)
         {
             rb.gravityScale = physicsBulletGravity;
         }

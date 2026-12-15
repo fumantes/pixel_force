@@ -86,7 +86,9 @@ using UnityEngine;
  yield return new WaitForSeconds(3);
  Transform ponto = NetworkManager.singleton.GetStartPosition();
  TargetIrPara(ponto != null ? ponto.position : Vector3.zero);
-        cameraFollow.setPlayerFollow(ponto, true);
+        // a câmera é tratada no AoMudarMorto, na máquina do dono.
+        // aqui é o servidor: o cameraFollow só existe no jogador local e dava NullReference,
+        // interrompendo o renascimento antes da vida voltar pra 100
         yield return new WaitForSeconds(0.2f);
  vida = 100;
  invulneravel = true;
@@ -120,8 +122,7 @@ using UnityEngine;
     vida = Mathf.Max(vida + armadura, 0);
     armadura = 0;
     if (vida > 0) return;
-        cameraFollow.setPlayerFollow(null, false);
-        morto = true;
+        morto = true; // o hook AoMudarMorto solta a câmera na máquina do dono
     if (atirador != null && atirador != this) atirador.abates++;
     StartCoroutine(Renascer());
  }
